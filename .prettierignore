@@ -1,0 +1,5 @@
+src/machines/weights.js
+src/i18n/pt/weights.js
+public/
+dist/
+package-lock.json

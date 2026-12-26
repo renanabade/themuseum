@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The Museum of Computing</title>
+    <meta
+      name="description"
+      content="A museum of computing with working machines: an abacus, logic gates, a Turing machine, Enigma, computer memory and a small language model. It opens with an exhibition of light and sound."
+    />
+    <link rel="canonical" href="https://themuseum.dev/" />
+    <link rel="alternate" hreflang="en" href="https://themuseum.dev/" />
+    <link rel="alternate" hreflang="pt" href="https://themuseum.dev/?lang=pt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://themuseum.dev/" />
+    <meta property="og:title" content="The Museum of Computing" />
+    <meta
+      property="og:description"
+      content="From the abacus to the language model, with machines you can work."
+    />
+    <meta property="og:image" content="https://themuseum.dev/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b0b0e" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <script>
+      // The site opens with the exhibition, unless the address points to a room.
+      if (!location.hash || location.hash === '#exhibition')
+        document.documentElement.classList.add('in-show');
+    </script>
+    <noscript
+      ><style>
+        main > section[hidden] {
+          display: block;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <header id="bar">
+      <a class="brand" href="#hall" aria-label="The Museum" data-t-attr="aria-label" data-dots>The Museum</a>
+      <button type="button" id="bar-rooms" aria-expanded="false" aria-controls="bar-nav" data-t>Rooms</button>
+      <nav id="bar-nav" aria-label="Rooms" data-t-attr="aria-label">
+        <a href="#abacus" data-t>Abacus</a>
+        <a href="#gates" data-t>Logic gates</a>
+        <a href="#turing" data-t>Turing machine</a>
+        <a href="#enigma" data-t>Enigma</a>
+        <a href="#memory" data-t>Memory</a>
+        <a href="#llm" data-t>Language model</a>
+      </nav>
+      <a class="show" href="#exhibition" data-show data-t>Exhibition</a>
+      <button type="button" data-lang></button>
+    </header>
+
+    <main>
+      <section id="hall">
+        <div id="hero">
+          <canvas id="hero-sky" aria-hidden="true"></canvas>
+          <div id="hero-card"><h1 data-t>The Museum of Computing</h1></div>
+        </div>
+        <div class="welcome">
+          <div class="pitch">
+            <p data-t>
+              A museum of computing where the machines work. They run in your browser and you can put your
+              hands on all of them.
+            </p>
+            <button type="button" class="go" data-show data-t>Start with the exhibition</button>
+          </div>
+          <form id="punch" autocomplete="off">
+            <label for="punch-text" data-t>Punch your own card</label>
+            <input id="punch-text" maxlength="80" spellcheck="false" autocapitalize="characters" />
+            <p id="punch-say" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <h2 class="sr" id="rooms" data-t>Rooms</h2>
+        <ol id="drawer">
+          <li style="--stock: var(--yellow)">
+            <a href="#abacus"
+              ><h3 data-t data-dots>Abacus</h3>
+              <p data-t>The beads hold the number. You do the carrying.</p></a
+            >
+          </li>
+          <li style="--stock: var(--green)">
+            <a href="#gates"
+              ><h3 data-t data-dots>Logic gates</h3>
+              <p data-t>Switches that make decisions, and five of them that add.</p></a
+            >
+          </li>
+          <li style="--stock: var(--salmon)">
+            <a href="#turing"
+              ><h3 data-t data-dots>Turing machine</h3>
+              <p data-t>A tape, a head and a table of rules.</p></a
+            >
+          </li>
+          <li style="--stock: var(--blue)">
+            <a href="#enigma"
+              ><h3 data-t data-dots>Enigma</h3>
+              <p data-t>Scramble a message, then break it.</p></a
+            >
+          </li>
+          <li style="--stock: var(--cream)">
+            <a href="#memory"
+              ><h3 data-t data-dots>Memory</h3>
+              <p data-t>Sorting, pointers and recursion, one step at a time.</p></a
+            >
+          </li>
+          <li style="--stock: var(--manila)">
+            <a href="#llm"
+              ><h3 data-t data-dots>Language model</h3>
+              <p data-t>A real one, small enough to see all of it.</p></a
+            >
+          </li>
+        </ol>
+
+        <div class="printout">
+          <h2 data-t>How we got here</h2>
+          <ol id="timeline"></ol>
+        </div>
+      </section>
+
+      <section class="room" id="abacus" style="--stock: var(--yellow)" hidden>
+        <h2 data-t data-dots>Abacus</h2>
+        <div class="stage" id="ab-stage"></div>
+        <div class="sheet">
+          <div id="ab-player"></div>
+          <form id="ab-form" class="fields">
+            <label
+              ><span data-t>First number</span
+              ><input id="ab-a" inputmode="numeric" maxlength="5" value="278" autocomplete="off"
+            /></label>
+            <label
+              ><span data-t>Operation</span
+              ><select id="ab-op">
+                <option value="+" data-t>add</option>
+                <option value="-" data-t>subtract</option>
+              </select></label
+            >
+            <label
+              ><span data-t>Second number</span
+              ><input id="ab-b" inputmode="numeric" maxlength="5" value="145" autocomplete="off"
+            /></label>
+            <button class="go" data-t>Work it out</button>
+          </form>
+        </div>
+        <div class="text">
+          <p data-t>
+            This is a soroban, the Japanese abacus. Each rod is one digit. The bead above the bar is worth 5
+            and the four below are worth 1 each. Only beads touching the bar count. Push them with your
+            finger, or give it a sum and watch.
+          </p>
+          <p data-t>
+            The frame keeps the number, but you do the carrying. The machines in the next rooms take over that
+            job.
+          </p>
+        </div>
+      </section>
+
+      <section class="room" id="gates" style="--stock: var(--green)" hidden>
+        <h2 data-t data-dots>Logic gates</h2>
+        <div class="text">
+          <p data-t>
+            In 1854 George Boole published an algebra where everything is either true or false. In 1937 Claude
+            Shannon noticed that electric switches follow the same algebra, and that made it possible to wire
+            up an “if”. Flip the inputs.
+          </p>
+        </div>
+        <div class="keys" id="gt-pick" role="group" aria-label="Choose a gate" data-t-attr="aria-label"></div>
+        <div class="stage" id="gt-stage"></div>
+        <div class="sheet">
+          <p class="say" id="gt-say" aria-live="polite"></p>
+          <table id="gt-table"></table>
+        </div>
+        <h3 data-t>Five gates that add</h3>
+        <div class="text second">
+          <p data-t>
+            The abacus carry again, with nobody doing it by hand. These five gates handle one column. Use them
+            once per column, right to left, and you can add numbers of any size. Click the bits of A and B to
+            change the sum.
+          </p>
+        </div>
+        <div class="stage" id="ad-stage"></div>
+        <div class="sheet adder">
+          <div id="ad-bits"></div>
+          <div id="ad-player"></div>
+        </div>
+      </section>
+
+      <section class="room" id="turing" style="--stock: var(--salmon)" hidden>
+        <h2 data-t data-dots>Turing machine</h2>
+        <div
+          class="keys"
+          id="tu-pick"
+          role="group"
+          aria-label="Choose a program"
+          data-t-attr="aria-label"
+        ></div>
+        <div id="tu-tape" class="tape" aria-hidden="true"></div>
+        <div class="sheet">
+          <div id="tu-player"></div>
+          <form id="tu-form" class="fields">
+            <label
+              ><span data-t>Written on the tape</span><input id="tu-in" autocomplete="off" maxlength="12"
+            /></label>
+            <button class="go" data-t>Load the tape</button>
+          </form>
+        </div>
+        <div class="rules"><table id="tu-rules"></table></div>
+        <div class="text">
+          <p data-t>
+            In 1936 Alan Turing described a very simple machine that can still compute: a tape, a head that
+            reads one symbol at a time and a table of rules. Change the table and the same machine does
+            another job. That is software, thought up years before a computer could keep a program in its
+            memory.
+          </p>
+        </div>
+      </section>
+
+      <section class="room" id="enigma" style="--stock: var(--blue)" hidden>
+        <h2 data-t data-dots>Enigma</h2>
+        <div class="text">
+          <p data-t>
+            Press a key and follow the current. It crosses three rotors, bounces off a reflector and comes
+            back by another route. Every key press also turns a rotor, so the wiring is never the same twice
+            in a row.
+          </p>
+        </div>
+        <div class="stage" id="en-stage"></div>
+        <div class="sheet">
+          <div id="en-pos"></div>
+          <div id="en-keys"></div>
+          <p class="say" id="en-say" aria-live="polite"></p>
+          <dl class="telegram">
+            <dt data-t>You typed</dt>
+            <dd id="en-in"></dd>
+            <dt data-t>It lit up</dt>
+            <dd id="en-out"></dd>
+          </dl>
+          <button type="button" id="en-clear" data-t>Clear and go back to AAA</button>
+        </div>
+        <h3 data-t>Break a message</h3>
+        <div class="text second">
+          <p data-t>
+            Enigma never turns a letter into itself. If you can guess a word in the message, that flaw rules
+            out many of the places where it could be. Write a message. The computer picks a secret rotor
+            position, forgets it and tries to find it again.
+          </p>
+        </div>
+        <form id="bo-form" class="fields">
+          <label class="big"
+            ><span data-t>Secret message</span
+            ><input
+              id="bo-msg"
+              maxlength="48"
+              autocomplete="off"
+              value="Report on the weather heavy rain at sea"
+              data-t-attr="value"
+          /></label>
+          <label
+            ><span data-t>Word you suspect</span
+            ><input id="bo-crib" maxlength="14" autocomplete="off" value="weather" data-t-attr="value"
+          /></label>
+          <label
+            ><span data-t>Speed</span
+            ><select id="bo-speed">
+              <option value="120" data-t>slow motion</option>
+              <option value="2500" selected data-t>normal</option>
+              <option value="60000" data-t>fast</option>
+            </select></label
+          >
+          <button class="go" data-t>Scramble and break</button>
+        </form>
+        <div class="stage" id="bo-stage">
+          <div id="bo-drums"></div>
+          <div class="meter"><i id="bo-bar"></i></div>
+          <p id="bo-count"></p>
+        </div>
+        <div class="sheet bombe">
+          <p class="say" id="bo-say" aria-live="polite"></p>
+          <div id="bo-text"></div>
+        </div>
+        <div class="text third">
+          <p data-t>
+            During the war this was the job of the Bombe, a machine designed by Alan Turing and improved by
+            Gordon Welchman, starting from the work of Polish cryptologists. The first one ran in 1940.
+          </p>
+          <p data-t>
+            Our version uses rotors I, II and III, reflector B and the double step of the middle rotor. Army
+            machines also had a plugboard, and the order of the rotors changed. The real Bombe got around the
+            plugboard by looking for contradictions in loops of letters, instead of decoding every attempt as
+            we do here.
+          </p>
+        </div>
+      </section>
+
+      <section class="room" id="memory" style="--stock: var(--cream)" hidden>
+        <h2 data-t data-dots>Memory</h2>
+        <div
+          class="keys"
+          id="me-pick"
+          role="group"
+          aria-label="Choose an algorithm"
+          data-t-attr="aria-label"
+        ></div>
+        <form id="me-form" class="fields"></form>
+        <div class="stage" id="me-stage"></div>
+        <div class="sheet"><div id="me-player"></div></div>
+        <div class="listing">
+          <pre id="me-code"></pre>
+          <div id="me-vars"></div>
+        </div>
+        <div class="text">
+          <p id="me-note"></p>
+          <p data-t>
+            Each step shows the line that ran, the variables and the data together. Go back, jump ahead or
+            change the numbers.
+          </p>
+        </div>
+      </section>
+
+      <section class="room" id="llm" style="--stock: var(--manila)" hidden>
+        <h2 data-t data-dots>Language model</h2>
+        <div class="text">
+          <p data-t>
+            A language model answers one question over and over: what is the next word? This one is real. It
+            was trained for this museum, has <b id="lm-n"></b> adjustable numbers and knows
+            <b id="lm-v"></b> words. The arithmetic runs in your browser while you watch.
+          </p>
+        </div>
+        <div
+          class="keys"
+          id="lm-pick"
+          role="group"
+          aria-label="Choose how it starts"
+          data-t-attr="aria-label"
+        ></div>
+        <div class="stage" id="lm-stage"></div>
+        <div class="sheet">
+          <div id="lm-player"></div>
+          <div class="fields">
+            <label class="big"
+              ><span><span data-t>Temperature</span> <output id="lm-to"></output></span
+              ><input id="lm-t" type="range" min="0.1" max="2.5" step="0.1" value="1"
+            /></label>
+            <button type="button" id="lm-again" data-t>Draw again</button>
+          </div>
+        </div>
+        <div class="text third">
+          <p data-t>
+            Big models such as Claude do the same kind of arithmetic with many layers, many attention heads
+            and billions of numbers. They read pieces of words instead of whole ones, and need further
+            training before they can hold a conversation. Attention is the heart of the Transformer, published
+            in 2017.
+          </p>
+        </div>
+      </section>
+      <nav id="turn" aria-label="Next room" data-t-attr="aria-label" hidden></nav>
+    </main>
+
+    <footer>
+      <p>
+        <a href="https://github.com/renanabade/themuseum" data-t>Source code on GitHub, MIT licence</a>
+        <button type="button" data-lang></button>
+      </p>
+      <details>
+        <summary data-t>Sources and credits</summary>
+        <div id="credits"></div>
+      </details>
+    </footer>
+
+    <div
+      id="show"
+      tabindex="-1"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Exhibition"
+      data-t-attr="aria-label"
+    ></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

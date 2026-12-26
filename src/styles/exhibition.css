@@ -1,0 +1,588 @@
+/* The exhibition: a dark room, pieces made of light, and the text set like a
+   museum label. particles.js decides the layout and adds .side on wide screens. */
+#show {
+  --top: max(0.5rem, env(safe-area-inset-top));
+  --foot: max(0.4rem, env(safe-area-inset-bottom));
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  height: 100dvh;
+  overflow: hidden;
+  background: #08080b;
+  color: var(--chalk);
+  opacity: 0;
+  visibility: hidden;
+  outline: 0;
+  transition:
+    opacity 0.7s,
+    visibility 0s 0.7s;
+  -webkit-tap-highlight-color: transparent;
+}
+.in-show {
+  overflow: hidden;
+}
+.in-show #show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s;
+}
+#show button,
+#show a {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+#show svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+  flex: none;
+}
+#show-exit svg,
+#show-sound svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+#show-cloud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#show-arrow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 320px;
+  height: 320px;
+  pointer-events: none;
+}
+
+/* ---------- what stands on the stage ---------- */
+#show-stage {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+#show-stage > * {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  animation: show-up 0.8s both;
+}
+@keyframes show-up {
+  from {
+    opacity: 0;
+  }
+}
+#show-stage .light {
+  width: max(48px, var(--d, 56px));
+  height: max(48px, var(--d, 56px));
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: clamp(1.4rem, 2.4vw, 2.3rem);
+  font-weight: 650;
+  line-height: 1.05;
+  transition: transform 0.3s;
+}
+#show-stage .light:hover {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+#show-stage .light.pick {
+  font-size: clamp(1.15rem, 2vw, 1.9rem);
+}
+#show-stage .tag {
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  font-weight: 550;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#show-stage .tag.small {
+  font-size: clamp(0.82rem, 1vw, 1.1rem);
+  font-weight: 450;
+  color: #b9b8b1;
+}
+#show-stage .tag.big {
+  font-size: clamp(1.7rem, 3.2vw, 3.2rem);
+}
+#show-stage .tag.new,
+#show-stage .tag.on {
+  color: var(--hot);
+}
+/* text that belongs to a drawing: --t is its size in pixels */
+#show-stage .digit {
+  font-size: var(--t);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+#show-stage .board {
+  width: max-content;
+  max-width: 92vw;
+  font-size: clamp(0.88rem, 1.15vw, 1.25rem);
+  line-height: 1.3;
+}
+.board p {
+  padding: 0.2rem 0.7rem;
+  color: #b9b8b1;
+}
+.board .on {
+  background: var(--chalk);
+  color: var(--print);
+}
+#show-stage .photo {
+  margin: 0;
+}
+.photo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: var(--h);
+  max-width: var(--l);
+  filter: saturate(0.75);
+}
+.photo figcaption {
+  margin-top: 0.4rem;
+  max-width: var(--l);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #b9b8b1;
+}
+#show-stage .ahead {
+  width: max-content;
+  max-width: 88vw;
+  text-align: center;
+  animation: arrive 2.1s both;
+}
+.ahead b {
+  display: block;
+  font-size: clamp(2.4rem, 7vw, 6.5rem);
+  font-weight: 800;
+  font-stretch: 78%;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+.ahead small {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: clamp(1rem, 1.6vw, 1.6rem);
+  color: var(--yellow);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.12);
+  }
+  35% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+}
+
+/* the window over an Enigma wheel: the letter in the middle is the position */
+#show-stage .dial {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: clamp(0.85rem, 1.35vw, 1.5rem);
+  font-weight: 600;
+  color: #86857f;
+}
+.dial i {
+  font-style: normal;
+}
+.dial b {
+  min-width: 1.5em;
+  padding: 0.05em 0.3em;
+  background: var(--chalk);
+  color: var(--print);
+  font-size: 1.35em;
+  font-weight: 750;
+  text-align: center;
+}
+.dial.turned b {
+  background: var(--hot);
+}
+
+/* ---------- the text ---------- */
+#show-text {
+  position: absolute;
+  inset: 64% 0 calc(var(--foot) + 3.6rem);
+  padding-inline: var(--side);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+#show-line {
+  font-size: clamp(1.25rem, 5.4vw, 1.9rem);
+  font-weight: 480;
+  line-height: 1.24;
+  text-wrap: pretty;
+}
+#show-line span {
+  display: inline-block;
+  animation: word 0.7s both;
+}
+@keyframes word {
+  from {
+    opacity: 0;
+  }
+}
+#show-ask {
+  padding-left: 0.7rem;
+  border-left: 4px solid var(--hot);
+  font-weight: 650;
+  color: #ffb3a1;
+}
+#show-hint {
+  color: #b9b8b1;
+  max-width: 34em;
+}
+#show-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+#show-choices button {
+  min-height: 3rem;
+  padding: 0.5rem 1.1rem;
+  background: #2c2c34;
+  color: var(--chalk);
+  font-weight: 600;
+  text-align: left;
+  animation: show-up 0.6s both;
+}
+/* the main one is a card, cut corner and all */
+#show-choices .main,
+#show-choices button:hover {
+  background: var(--yellow);
+  color: var(--print);
+}
+#show-choices .main {
+  clip-path: polygon(0.8rem 0, 100% 0, 100% 100%, 0 100%, 0 0.8rem);
+  padding-left: 1.4rem;
+}
+#show-choices .main:hover {
+  background: #ffe373;
+}
+.progress {
+  width: min(20rem, 70vw);
+  height: 6px;
+  background: #2a2a30;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--hot);
+  transform-origin: left;
+}
+#show #show-next {
+  position: relative;
+  min-height: 2.75rem;
+  padding: 0 2.2rem 0 0;
+  color: var(--yellow);
+  font-weight: 650;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s;
+}
+#show-next::after {
+  content: '';
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: solid currentColor;
+  border-width: 3px 3px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+#show.ready:not(.alone) #show-next {
+  opacity: 1;
+  visibility: visible;
+}
+.acting #show-next,
+#show:not(.tour) #show-next {
+  display: none;
+}
+/* whatever can be touched now has the same ring */
+.acting .light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--hot);
+  border-radius: inherit;
+  animation: ring 1.7s infinite;
+}
+@keyframes ring {
+  from {
+    transform: scale(0.86);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+}
+.chances {
+  display: grid;
+  gap: 0.3rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.3rem);
+}
+.chances p {
+  display: grid;
+  grid-template-columns: minmax(5em, auto) clamp(5rem, 16vw, 15rem) max-content;
+  gap: 0.7rem;
+  align-items: center;
+}
+#show-line .chances i {
+  display: block;
+}
+.chances b {
+  font-weight: 550;
+}
+.chances i {
+  height: 0.6rem;
+  background: var(--chalk);
+  transform: scaleX(max(0.02, var(--v)));
+  transform-origin: left;
+}
+.chances .on {
+  color: var(--hot);
+}
+.chances .on i {
+  background: var(--hot);
+}
+
+/* the label the bone never had: a museum label, on card */
+#show-label {
+  padding: 0.9rem 1.2rem 1rem 1.6rem;
+  background: var(--cream);
+  color: var(--print);
+  clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%, 0 1.1rem);
+  font-size: clamp(0.95rem, 0.6rem + 0.75vw, 1.45rem);
+  font-weight: 480;
+  line-height: 1.4;
+}
+#show-label li {
+  animation: word 0.6s both;
+}
+#show-label li:first-child {
+  font-size: 1.3em;
+  font-weight: 750;
+}
+
+/* ---------- controls ---------- */
+#show-top,
+#show-foot {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--side);
+}
+#show-top {
+  top: 0;
+  padding-top: var(--top);
+  gap: 1.2rem;
+}
+#show-foot {
+  bottom: 0;
+  padding-bottom: var(--foot);
+  gap: 0.2rem;
+}
+#show-title {
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#show-title span {
+  color: #96958f;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.35em;
+}
+#show-top a,
+#show-top button,
+#show-foot > button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+#show-room {
+  color: #b9b8b1 !important;
+  text-decoration: underline !important;
+}
+#show-exit {
+  margin-left: auto;
+}
+#show button:hover,
+#show a:hover {
+  color: var(--yellow) !important;
+}
+#show #show-choices button:hover {
+  color: var(--print) !important;
+}
+#show-lang {
+  order: -1;
+}
+/* before the tour starts there is nothing to conduct */
+#show:not(.tour) #show-foot {
+  visibility: hidden;
+}
+#show-chapters {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  margin-right: 0.8rem;
+}
+#show-chapters button {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 2.6rem;
+  height: 2.75rem;
+  padding: 0;
+  display: grid;
+  align-items: center;
+}
+/* chapters are a row of a punched card */
+#show-chapters i {
+  height: 1.15rem;
+  margin-inline: 15%;
+  background: #37373f;
+}
+#show-chapters .seen i {
+  background: #8f8d84;
+}
+#show-chapters [aria-current] i {
+  background: var(--yellow);
+}
+#show-chapters button:hover i {
+  background: var(--chalk);
+}
+#show-speed {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+#show-sound[aria-pressed='false'] {
+  color: #6d6c68 !important;
+}
+.paused #show-pause {
+  color: var(--yellow) !important;
+}
+#show-mode {
+  padding-left: 0.6rem !important;
+}
+
+/* ---------- wide screens: the piece on the left, the text beside it ---------- */
+#show.side #show-text {
+  inset: calc(var(--top) + 3.5rem) 0 calc(var(--foot) + 3.5rem) 65.5%;
+  padding-inline: 0 max(var(--side), 3vw);
+  justify-content: center;
+}
+#show.side #show-line {
+  font-size: clamp(1.2rem, 0.55rem + 1.55vw, 2.7rem);
+}
+#show.side #show-chapters {
+  max-width: 46rem;
+  margin-right: auto;
+}
+@media (max-height: 500px) {
+  #show {
+    --top: env(safe-area-inset-top);
+    --foot: env(safe-area-inset-bottom);
+  }
+  #show.side #show-text {
+    inset-block: 2.75rem;
+    gap: 0.6rem;
+  }
+  #show.side #show-line {
+    font-size: 1.15rem;
+  }
+  #show-choices button {
+    min-height: 2.75rem;
+  }
+}
+/* ---------- phones held upright ---------- */
+@media (max-width: 35rem) {
+  #show-exit span,
+  #show:not(.side) #show-mode {
+    font-size: 0.92rem;
+  }
+  #show-top {
+    gap: 0.8rem;
+  }
+  #show.tour #show-exit span {
+    display: none;
+  }
+  #show-room {
+    font-size: 0.92rem !important;
+    margin-left: auto;
+  }
+  #show.tour #show-exit {
+    margin-left: 0;
+  }
+  #show-chapters {
+    position: absolute;
+    left: var(--side);
+    right: var(--side);
+    bottom: calc(var(--foot) + 2.6rem);
+    margin: 0;
+  }
+  #show-chapters i {
+    height: 0.5rem;
+    margin-inline: 8%;
+  }
+  #show-foot {
+    justify-content: space-between;
+  }
+  #show-text {
+    bottom: calc(var(--foot) + 5.2rem);
+    gap: 0.7rem;
+  }
+}
+/* short phones: a little less air, so three lines and two buttons still fit */
+@media (max-width: 35rem) and (max-height: 45rem) {
+  #show-text {
+    top: 57%;
+    bottom: calc(var(--foot) + 4.4rem);
+    gap: 0.5rem;
+  }
+  #show-line {
+    font-size: 1.16rem;
+  }
+  #show-choices button {
+    min-height: 2.75rem;
+    padding-block: 0.3rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #show,
+  #show * {
+    animation: none !important;
+  }
+}
