@@ -37,6 +37,8 @@ export function go(hash = location.hash) {
   for (const a of links)
     if (a.hash == '#' + view.id) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
+  // each room has its own cloud of colour behind it
+  document.body.style.setProperty('--tint', view.style.getPropertyValue('--tint') || '#24242e');
   const i = rooms.indexOf(view);
   document.title = i < 0 ? siteTitle : `${nameOf(view)} · ${siteTitle}`;
   turn.hidden = i < 0;
@@ -44,8 +46,8 @@ export function go(hash = location.hash) {
     turn.innerHTML = [rooms[i - 1], rooms[i + 1]]
       .map((r, j) =>
         r
-          ? `<a href="#${r.id}" style="${r.getAttribute('style')}"><small>${j ? t`Next room` : t`Previous room`}</small><b>${nameOf(r)}</b></a>`
-          : `<a href="#hall" style="--stock:var(--line)"><small>${t`Back to`}</small><b>${t`The entrance`}</b></a>`,
+          ? `<a href="#${r.id}"><small>${j ? t`Next room` : t`Previous room`}</small><b>${nameOf(r)}</b></a>`
+          : `<a href="#hall"><small>${t`Back to`}</small><b>${t`The entrance`}</b></a>`,
       )
       .join('');
   menu(false);

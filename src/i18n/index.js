@@ -1,15 +1,19 @@
 // The site is written in English. Every sentence goes through t`…`, and
 // Portuguese is a dictionary from the English sentence to its translation.
 // A sentence with no translation falls back to English.
+// Which language: the address (?lang=pt), then what the visitor chose before, then
+// the browser. A browser in Portuguese gets Portuguese and any other gets English.
 const wanted = () => {
   if (typeof location == 'undefined') return null;
   const url = new URLSearchParams(location.search).get('lang');
   if (url) return url;
   try {
-    return localStorage.getItem('lang');
+    const chosen = localStorage.getItem('lang');
+    if (chosen) return chosen;
   } catch {
-    return null;
+    /* private mode: ask the browser */
   }
+  return navigator.language?.toLowerCase();
 };
 export const lang = wanted()?.startsWith('pt') ? 'pt' : 'en';
 export const locale = lang == 'pt' ? 'pt-BR' : 'en-US';

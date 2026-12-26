@@ -3,6 +3,7 @@ import { $, calm, escapeHtml } from '../ui/dom.js';
 import { root, stage, line, choices, nextKey, request } from './elements.js';
 import { view, placeOf, move } from './particles.js';
 import { arrow } from './arrow.js';
+import { followFrames, frame } from './frames.js';
 import { note } from './sound.js';
 import { t } from '../i18n/index.js';
 import { V } from './choices.js';
@@ -171,6 +172,7 @@ root.addEventListener('click', (e) => {
   if (!e.target.closest('button,a')) skip();
 });
 nextKey.addEventListener('click', skip);
+frame(nextKey);
 
 // ---------- the person's turn ----------
 // Every gesture goes through ask(): a note says what to do, the targets pulse and, if the
@@ -288,6 +290,7 @@ export const board = (x, y, lines, c = '') => {
   return put(s, x, y);
 };
 view.onFrame = () => {
+  followFrames();
   for (const e of stage.children) {
     if (!e._follows) continue;
     const p = placeOf(e._follows);
@@ -323,6 +326,7 @@ export const buttons = (opts, target = 0, txt = '') =>
           ok(v);
         };
         choices.append(b);
+        frame(b, c ? { thick: 4, most: 800 } : {});
       });
     },
     () => choices.children[target],

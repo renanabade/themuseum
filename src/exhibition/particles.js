@@ -24,25 +24,37 @@ export async function prepare() {
   }
   if (!engine) engine = (await import('./engine-canvas.js')).create(canvas, view, root);
 }
-// Wide screens put the piece on the left and the text on the right; upright ones put
-// the text below. exhibition.css follows the class set here.
+// The piece stands in the middle and the text right under it, so the eye never has to jump.
+// Only a phone lying down, which has no height for that, puts them side by side.
 export function measure() {
   const W = (view.W = root.clientWidth),
     H = (view.H = root.clientHeight),
-    side = (view.side = W >= 560 && W / H > 1.15),
-    top = H < 500 ? 34 : 60,
-    foot = H < 500 ? 44 : 78;
+    side = (view.side = H < 480 && W / H > 1.3),
+    top = side ? 34 : 60,
+    foot = side ? 44 : 76;
+  let text; // where the text starts
   root.classList.toggle('side', side);
+  view.cx = W / 2;
   if (side) {
     const free = H - top - foot;
-    view.scale = Math.min((W * 0.6) / 800, free / 500);
-    view.cx = W * 0.325;
+    view.scale = Math.min((W * 0.58) / 800, free / 500);
+    view.cx = W * 0.32;
     view.cy = top + free / 2;
+    text = top;
+  } else if (W < 560) {
+    const short = H < 720;
+    view.scale = Math.min((W * 0.95) / 800, (H * (short ? 0.44 : 0.5)) / 500);
+    view.cy = H * (short ? 0.33 : 0.37);
+    text = H * (short ? 0.57 : 0.64);
   } else {
-    view.scale = Math.min((W * 0.95) / 800, (H * (H < 720 ? 0.44 : 0.5)) / 500);
-    view.cx = W / 2;
-    view.cy = H * (H < 720 ? 0.33 : 0.37);
+    const words = Math.min(250, Math.max(172, H * 0.25)),
+      free = H - top - foot;
+    view.scale = Math.min((W * 0.94) / 800, (free - words) / 500);
+    view.cy = top + (free - words) / 2;
+    // on a tall screen the two stay together, and the empty space goes around them
+    text = view.cy + 250 * view.scale + 10;
   }
+  root.style.setProperty('--text', text + 'px');
   stage.style.left = view.cx + 'px';
   stage.style.top = view.cy + 'px';
   engine?.measure();

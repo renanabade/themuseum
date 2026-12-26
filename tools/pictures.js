@@ -71,7 +71,7 @@ try {
   for (const [file, width, height, chapter, stop, css = ''] of PICTURES) {
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
     await send('Page.navigate', { url: SITE });
-    await wait(3500);
+    await wait(6000);
     if (stop) {
       await js(`__show.setSpeed(10); __show.setMode(true); void __show.play(${chapter})`);
       for (let i = 0; i < 400; i++) {
@@ -80,7 +80,7 @@ try {
         await wait(50);
       }
       await js('__show.setSpeed(1)');
-      await wait(1500);
+      await wait(3500);
     }
     if (css)
       await js(`document.head.insertAdjacentHTML('beforeend', ${JSON.stringify(`<style>${css}</style>`)})`);

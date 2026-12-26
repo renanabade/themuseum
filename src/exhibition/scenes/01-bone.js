@@ -1,6 +1,6 @@
 import { line } from '../elements.js';
 import { setPieces, addPieces, move, gust, ripple } from '../particles.js';
-import { ring, letter } from '../pieces.js';
+import { ring, dotted } from '../pieces.js';
 import { note } from '../sound.js';
 import { buttons, say, sleep, read, light, clear, narrate, ask } from '../script.js';
 import { S, THINGS, amount } from '../choices.js';
@@ -71,7 +71,7 @@ export default {
     );
     clear();
     line.textContent = '';
-    setPieces([letter('num', S.n, 0, -20, 380, { q: 1 })]);
+    setPieces([dotted('num', S.n, 0, -20, 40, { q: 1 })]);
     await say(t`${S.n} what?`, true);
     S.what = await buttons(
       THINGS.map((x, i) => [x.button, i]),
@@ -80,7 +80,7 @@ export default {
     );
     const tall = upright();
     setPieces([
-      letter('num', S.n, 0, tall ? -170 : -95, 250, { q: 1 }),
+      dotted('num', S.n, 0, tall ? -170 : -95, 26, { q: 1 }),
       notches('mine', S.n, 0, 130, { s: tall ? 2 : 1.35 }),
     ]);
     note(5, 0.08);

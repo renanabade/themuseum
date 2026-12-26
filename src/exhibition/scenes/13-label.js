@@ -1,7 +1,8 @@
 import { calm, escapeHtml } from '../../ui/dom.js';
 import { line } from '../elements.js';
 import { setPieces, gust } from '../particles.js';
-import { letter } from '../pieces.js';
+import { dotted } from '../pieces.js';
+import { frame } from '../frames.js';
 import { note } from '../sound.js';
 import { buttons, say, sleep, breath, clear } from '../script.js';
 import { S, V, amount, binary, message, secret, thing } from '../choices.js';
@@ -19,7 +20,7 @@ export default {
     clear();
     gust(8);
     setPieces([
-      letter('num', n, 0, tall ? -190 : -115, 260, { q: 1 }),
+      dotted('num', n, 0, tall ? -190 : -115, 27, { q: 1 }),
       notches('mine', n, 0, tall ? 90 : 90, { s: tall ? 1.8 : 1.2 }),
     ]);
     note(4, 0.1);
@@ -37,6 +38,7 @@ export default {
     line.innerHTML = `<ul id="show-label">${lines
       .map((x, i) => `<li style="animation-delay:${i * 450}ms">${escapeHtml(x)}</li>`)
       .join('')}</ul>`;
+    frame(line.firstChild, { most: 900 });
     await sleep((calm ? 0 : lines.length * 450) + 4600);
     await say(thing().ending, true);
     // at the end the choice is always the visitor's: the automatic visit doesn't leave by itself

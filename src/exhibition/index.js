@@ -1,7 +1,7 @@
 // Opens, closes and conducts the exhibition.
-import { lang, t, setLanguage } from '../i18n/index.js';
+import { lang, num, t, setLanguage } from '../i18n/index.js';
 import { $, calm } from '../ui/dom.js';
-import { dotsOf } from '../ui/dots.js';
+import { dotsOf, dotText } from '../ui/dots.js';
 import { go } from '../ui/page.js';
 import {
   root,
@@ -12,6 +12,10 @@ import {
   pauseKey,
   speedKey,
   modeKey,
+  status,
+  backKey,
+  onKey,
+  index,
   langKey,
   exitKey,
   hint,
@@ -51,25 +55,72 @@ import {
 } from './script.js';
 import { ring, ball } from './pieces.js';
 import * as T from './strokes.js';
-import { S, V } from './choices.js';
+import { S, THINGS, V } from './choices.js';
 import { scenes } from './scenes/index.js';
 
-const MINUTES = 12;
+const SPEEDS = [1, 1.5, 2, 0.75];
+let speed = 0;
+// how long each chapter takes on automatic, measured at 1×
+const SECONDS = [33, 36, 39, 45, 86, 60, 91, 73, 53, 67, 75, 60, 15],
+  minutesFrom = (i) =>
+    Math.max(1, Math.round(SECONDS.slice(i).reduce((a, b) => a + b, 0) / 60 / SPEEDS[speed]));
 const html = document.documentElement,
   behind = document.querySelectorAll('#bar,main,footer');
 const isOpen = () => html.classList.contains('in-show');
-const SPEEDS = [1, 1.5, 2];
 let turn = 0,
   returnTo = null,
-  left = 0, // the chapter the person left at, to be able to go on
+  left = 0, // the chapter the person is in or left at, to be able to go on
+  began = 0, // when it started
+  entered = false, // already been through the entrance on this visit
   autoBefore = false;
+
+// a reload or a closed tab doesn't lose the visit
+const remember = () => {
+  try {
+    localStorage.setItem('visit', JSON.stringify({ left, n: S.n, what: S.what }));
+  } catch {
+    /* private mode: the visit lasts as long as the page */
+  }
+};
+try {
+  const v = JSON.parse(localStorage.getItem('visit'));
+  if (v?.left > 0 && v.left < scenes.length && v.n > 0 && v.n < 10 && v.what in THINGS)
+    [left, S.n, S.what] = [v.left, v.n, v.what];
+} catch {
+  /* nothing kept, or not ours */
+}
+
+// says what just changed, close to the controls. With stay it waits for the next one
+let fading = 0;
+function tellStatus(txt, stay = false) {
+  clearTimeout(fading);
+  status.textContent = txt;
+  status.classList.toggle('on', !!txt);
+  if (txt && !stay) fading = setTimeout(() => status.classList.remove('on'), 2600);
+}
 
 chapters.innerHTML = scenes
   .map(
     (c, i) =>
-      `<button type="button" data-c="${i}" aria-label="${c.title}" title="${c.title}"><i></i></button>`,
+      `<button type="button" data-c="${i}" aria-label="${i + 1}. ${c.title}"><i></i><span>${c.title}</span></button>`,
   )
   .join('');
+index.innerHTML = `<header><h2>${t`Chapters`}</h2><button type="button" data-close aria-label="${t`Close`}">${icon('close')}</button></header>
+<ol>${scenes
+  .map(
+    (c, i) =>
+      `<li><button type="button" data-c="${i}"><b>${c.title}</b><small>${c.when}</small></button></li>`,
+  )
+  .join('')}</ol>
+<dl>${[
+  ['Space', t`pause`],
+  ['→', t`next line`],
+  ['←', t`back`],
+  ['M', t`sound`],
+  ['Esc', t`leave`],
+]
+  .map(([k, what]) => `<div><dt>${k == 'Space' ? t`Space` : k}</dt><dd>${what}</dd></div>`)
+  .join('')}</dl>`;
 langKey.textContent = lang == 'en' ? 'Português' : 'English';
 langKey.lang = lang == 'en' ? 'pt' : 'en';
 langKey.addEventListener('click', () => setLanguage(langKey.lang));
@@ -77,11 +128,17 @@ langKey.addEventListener('click', () => setLanguage(langKey.lang));
 function setMode(auto) {
   V.auto = auto;
   root.classList.toggle('alone', auto);
-  modeKey.textContent = auto ? t`Let me do it` : t`Just watch`;
+  modeKey.setAttribute('aria-checked', auto);
 }
 function showPause() {
-  pauseKey.innerHTML = icon(isPaused() ? 'play' : 'pause');
-  pauseKey.setAttribute('aria-label', isPaused() ? t`Go on` : t`Pause`);
+  const q = isPaused();
+  pauseKey.innerHTML = icon(q ? 'play' : 'pause');
+  name(pauseKey, q ? t`Go on` : t`Pause`, t`Space`);
+}
+// a name for whoever can't see the icon, and a tooltip with the shortcut for whoever can
+function name(key, what, shortcut) {
+  key.setAttribute('aria-label', what);
+  key.title = shortcut ? `${what} (${shortcut})` : what;
 }
 function newTurn() {
   interrupt();
@@ -90,6 +147,10 @@ function newTurn() {
   line.textContent = '';
   return ++turn;
 }
+const showTime = () => {
+  const small = title.querySelector('small');
+  if (small) small.textContent = t`${minutesFrom(left)} min left`;
+};
 const touring = (q) => {
   roomLink.hidden = title.hidden = !q;
   langKey.hidden = q;
@@ -103,7 +164,7 @@ async function travel(c) {
   setPieces([]);
   const d = document.createElement('div');
   d.className = 'ahead';
-  d.innerHTML = `<small>${c.when ?? ''}</small><b>${c.title}</b>`;
+  d.innerHTML = `<small>${c.when}</small><b class="sr">${c.title}</b><span class="dots" aria-hidden="true">${dotText(c.title)}</span>`;
   put(d, (view.W / 2 - view.cx) / view.scale, (view.H / 2 - view.cy) / view.scale); // the vanishing point
   travelSound(2300);
   flyThrough(2300);
@@ -123,7 +184,13 @@ async function play(i) {
       mood(i);
       tint(i);
       left = i;
-      title.innerHTML = `<span>${i + 1}/${scenes.length}</span> ${c.title}`;
+      began = performance.now();
+      remember();
+      title.innerHTML = `<span>${i + 1}/${scenes.length}</span> <b>${c.title}</b>${icon('list')}<small></small>`;
+      showTime();
+      onKey.disabled = i == scenes.length - 1;
+      index.querySelectorAll('[aria-current]').forEach((b) => b.removeAttribute('aria-current'));
+      index.querySelector(`[data-c="${i}"]`).setAttribute('aria-current', 'step');
       roomLink.href = c.room;
       [...chapters.children].forEach((b, j) => {
         b.classList.toggle('seen', j < i);
@@ -134,7 +201,10 @@ async function play(i) {
       first = false;
       const end = await c.play();
       if (me != turn) return;
-      if (end) left = 0;
+      if (end) {
+        left = 0;
+        remember();
+      }
       if (end == 'museum') return close('#hall');
       if (end == 'again') return play(0);
     }
@@ -188,7 +258,8 @@ async function entrance() {
     if (me != turn) return;
     hint.hidden = true;
     if (how == 'museum') return close('#hall');
-    setSound(how == 'sound');
+    entered = true;
+    turnSound(how == 'sound', false);
     ripple(0, 0, 1.6);
     note(1, 0.1);
     line.textContent = '';
@@ -238,7 +309,7 @@ async function entrance() {
       b.onclick = () => ok(true);
       tag(-200, 172, t`you touch the pieces`, 'small');
       tag(200, 172, t`they move by themselves`, 'small');
-      hint.textContent = t`${scenes.length} chapters, about ${MINUTES} minutes. You can pause, speed up or change your mind at any point.`;
+      hint.textContent = t`${scenes.length} chapters, about ${minutesFrom(0)} minutes. You can pause, speed up or change your mind at any point.`;
       hint.hidden = false;
     });
     if (me != turn) return;
@@ -257,7 +328,8 @@ async function entrance() {
   }
 }
 
-function open() {
+// again: straight back to the chapter, for whoever went to see a room
+function open(again = false) {
   returnTo = document.activeElement;
   html.classList.add('in-show');
   for (const e of behind) e.inert = true;
@@ -265,11 +337,15 @@ function open() {
   root.focus({ preventScroll: true });
   // the shapes are drawn with the site's typeface, so wait for it
   const font = (document.fonts?.load('700 100px "Archivo Variable"') ?? Promise.resolve()).catch(() => {});
+  const slow = setTimeout(() => tellStatus(t`Turning on the lights…`, true), 700);
   Promise.all([prepare(), font]).then(() => {
+    clearTimeout(slow);
+    tellStatus('');
     if (!isOpen()) return;
     wake();
     wakeSound();
-    entrance();
+    if (again && entered && left) play(left);
+    else entrance();
   });
 }
 function close(to) {
@@ -283,45 +359,97 @@ function close(to) {
   if (location.hash != to) history.pushState(null, '', to);
   go(to);
   returnTo?.focus?.({ preventScroll: true });
+  // the way back is where the exhibition link always was
+  backLink.textContent = left ? t`Back to chapter ${left + 1}` : t`Exhibition`;
   dispatchEvent(new Event('museum:open'));
 }
 
-chapters.addEventListener('click', (e) => {
-  const b = e.target.closest('button');
-  if (b) play(+b.dataset.c);
-});
-pauseKey.addEventListener('click', () => {
-  pause(!isPaused());
+const backLink = $('#bar .show');
+const small = matchMedia('(max-width: 35rem)');
+let pausedBefore = false;
+function openIndex() {
+  pausedBefore = isPaused();
+  pause(true);
+  index.showModal();
+  index.querySelector('[aria-current]')?.focus();
+}
+index.addEventListener('close', () => {
+  if (!pausedBefore) pause(false);
   showPause();
 });
-modeKey.addEventListener('click', () => setMode(!V.auto));
-let speed = 0;
-speedKey.setAttribute('aria-label', t`Speed`);
+index.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-c]');
+  if (!b && e.target != index && !e.target.closest('[data-close]')) return;
+  index.close();
+  if (b) play(+b.dataset.c);
+});
+title.addEventListener('click', openIndex);
+chapters.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  // thirteen targets don't fit under a thumb: on a phone the row opens the list
+  if (small.matches) openIndex();
+  else if (b) play(+b.dataset.c);
+});
+// like on any player: back to the start, or to the one before if it has just started
+const back = () => play(performance.now() - began > 4000 ? left : Math.max(0, left - 1));
+backKey.addEventListener('click', back);
+onKey.addEventListener('click', () => play(Math.min(left + 1, scenes.length - 1)));
+function togglePause(q = !isPaused()) {
+  pause(q);
+  showPause();
+  tellStatus(q ? t`Paused` : '', q);
+}
+function changeMode() {
+  setMode(!V.auto);
+  tellStatus(V.auto ? t`Automatic: the machines move by themselves` : t`Your turn: touch the machines`);
+}
+async function turnSound(q, tell = true) {
+  soundKey.innerHTML = icon(q ? 'sound' : 'mute');
+  name(soundKey, q ? t`Turn the sound off` : t`Turn the sound on`, 'M');
+  if (await setSound(q)) return tell && tellStatus(q ? t`Sound on` : t`Sound off`);
+  soundKey.innerHTML = icon('mute');
+  tellStatus(t`This browser didn't let the sound play. The visit goes on without it.`);
+}
+pauseKey.addEventListener('click', () => togglePause());
+modeKey.addEventListener('click', changeMode);
 speedKey.addEventListener('click', () => {
   const v = SPEEDS[(speed = (speed + 1) % SPEEDS.length)];
   setSpeed(v);
-  speedKey.textContent = v + '×';
+  speedKey.textContent = num(v) + '×';
+  name(speedKey, t`Speed` + ' ' + speedKey.textContent);
+  showTime();
+  tellStatus(t`Speed` + ' ' + speedKey.textContent);
 });
-soundKey.addEventListener('click', () => setSound(!soundOn()));
+soundKey.addEventListener('click', () => turnSound(!soundOn()));
+// touching the scene is a way of saying “go on”
+root.addEventListener(
+  'click',
+  (e) => isPaused() && !e.target.closest('#show-foot, #show-top, dialog') && togglePause(false),
+  true,
+);
 exitKey.addEventListener('click', () => close('#hall'));
 roomLink.addEventListener('click', (e) => {
   e.preventDefault();
   close(roomLink.getAttribute('href'));
 });
 addEventListener('keydown', (e) => {
-  if (!isOpen()) return;
+  if (!isOpen() || index.open || e.ctrlKey || e.metaKey || e.altKey) return;
+  const focused = e.target.closest('button,a');
   if (e.key == 'Escape') close('#hall');
-  else if ((e.key == ' ' || e.key == 'ArrowRight') && !e.target.closest('button,a') && skip()) {
-    showPause();
-    e.preventDefault();
-  } else if (e.key == 'ArrowLeft' && root.classList.contains('tour')) play(left); // once more
+  else if (!root.classList.contains('tour')) return;
+  else if (e.key == ' ' && !focused) togglePause();
+  else if (e.key == 'ArrowRight') skip() && showPause();
+  else if (e.key == 'ArrowLeft') back();
+  else if (e.key.toLowerCase() == 'm') turnSound(!soundOn());
+  else return;
+  e.preventDefault();
 });
 document.querySelectorAll('[data-show]').forEach((b) =>
   b.addEventListener('click', (e) => {
     e.preventDefault();
     // the card on the front page is held up to the light first
     const hero = $('#hero');
-    if (calm || hero.closest('[hidden]') || !b.closest('#hall')) return open();
+    if (calm || hero.closest('[hidden]') || !b.closest('#hall')) return open(b == backLink);
     hero.classList.add('lit');
     setTimeout(open, 750);
   }),
@@ -337,7 +465,13 @@ addEventListener('hashchange', () => {
   } else if (location.hash && isOpen()) close(location.hash);
 });
 showPause();
-soundKey.setAttribute('aria-label', t`Turn the sound on`);
+setMode(false);
+soundKey.innerHTML = icon('mute');
+name(soundKey, t`Turn the sound on`, 'M');
+name(speedKey, t`Speed`);
+name(backKey, t`Back to the start of the chapter`, '←');
+name(onKey, t`Next chapter`);
+name(modeKey, t`Automatic visit`);
 
 // index.html has already marked the page when the address does not point to a room
 if (isOpen()) open();

@@ -84,7 +84,7 @@ function build() {
   return S;
 }
 const shade = (v) =>
-  `color-mix(in srgb, var(${v > 0 ? '--hot' : '--ink'}) ${(Math.min(1, Math.abs(v) / 1.6) * 100).toFixed(0)}%, transparent)`;
+  `color-mix(in srgb, var(${v > 0 ? '--hot' : '--light'}) ${(Math.min(1, Math.abs(v) / 1.6) * 100).toFixed(0)}%, transparent)`;
 const vector = (name, x) =>
   `<span>${name}</span>${x.map((v) => `<i style="background:${shade(v)}" title="${two(v)}"></i>`).join('')}`;
 const tokens = (words, on) =>

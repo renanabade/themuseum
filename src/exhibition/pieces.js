@@ -1,11 +1,29 @@
 // Ready-made pieces for setPieces() and addPieces(). Each returns { id, d, b, k, x, y, … }:
 // d draws around the piece's own 0,0, and k lets the drawing be reused.
 import * as T from './strokes.js';
+import { dotsOf } from '../ui/dots.js';
 
 const p = (id, k, b, x, y, d, more) => ({ id, k, b, x, y, d, ...more });
 
 export const letter = (id, t, x, y, s, m) =>
   p(id, `t${t}|${s}`, [String(t).length * s * 0.4 + 12, s * 0.62], x, y, (c) => T.text(c, t, 0, 0, s), m);
+// years, numbers and names use the lettering of the museum, one square of light per dot
+export const dotted = (id, text, x, y, pitch, m) => {
+  const { dots, width } = dotsOf(String(text)),
+    side = pitch * 0.66;
+  return p(
+    id,
+    `d${text}|${pitch}`,
+    [(width * pitch) / 2 + 4, pitch * 5.2],
+    x,
+    y,
+    (c) => {
+      for (const [i, j] of dots)
+        c.fillRect((i - (width - 1) / 2) * pitch - side / 2, (j - 3) * pitch - side / 2, side, side);
+    },
+    m,
+  );
+};
 export const ball = (id, x, y, r, m) => p(id, 'b' + r, [r + 3, r + 3], x, y, (c) => T.ball(c, 0, 0, r), m);
 export const ring = (id, x, y, r, l = 4, m = {}) =>
   p(id, `a${r}|${l}`, [r + l + 2, r + l + 2], x, y, (c) => T.ring(c, 0, 0, r, false, l), m);

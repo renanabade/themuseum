@@ -106,10 +106,12 @@ export function createCast(N, calm = false) {
     changed: true,
     links: [], // pairs of particles tied together
     linksChanged: false,
-    // a list of pieces; add keeps the ones already on stage
+    // a list of pieces; add keeps the ones already on stage. Frames of buttons (ui:) belong
+    // to frames.js, which takes them away itself
     set(list, { frac = 0.92, add = false } = {}) {
       const names = new Set(list.map((p) => p.id));
-      if (!add) for (const id of [...pieces.keys()]) if (!names.has(id)) cast.remove(id);
+      if (!add)
+        for (const id of [...pieces.keys()]) if (!names.has(id) && !id.startsWith('ui:')) cast.remove(id);
       const fresh = [];
       let area = 0;
       for (const spec of list) {

@@ -1,5 +1,6 @@
 import './styles/museum.css';
 import './styles/exhibition.css';
+import './ui/light.js';
 import './ui/page.js';
 import './rooms/hall.js';
 import './rooms/abacus.js';

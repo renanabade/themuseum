@@ -1,4 +1,4 @@
-// The entrance: a real 80-column card, the drawer of rooms, the timeline, the credits.
+// The entrance: a real 80-column card, the doors to the rooms, the timeline, the credits.
 import { t } from '../i18n/index.js';
 import { $, $$, calm } from '../ui/dom.js';
 import { dotsOf } from '../ui/dots.js';
@@ -10,39 +10,30 @@ const W = 7375,
   H = 3250,
   X = (c) => 251 + c * 87,
   Y = (r) => 250 + r * 250,
-  EDGE = `M250 0H${W}V${H}H0V433Z`;
-const hole = ([c, r]) => `M${X(c) - 30} ${Y(r) - 65}h60v130h-60z`;
+  COLUMNS = Array.from({ length: 80 }, (_, c) => X(c)).join(' ');
 const card = $('#hero-card');
 card.insertAdjacentHTML(
   'beforeend',
-  `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><clipPath id="cut"><path clip-rule="evenodd" d="${EDGE}"/></clipPath><g clip-path="url(#cut)"><path class="stock" d="${EDGE}"/>${ROWS.slice(
+  `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="edge" d="M250 8H${W - 8}V${H - 8}H8V433Z"/>${ROWS.slice(
     2,
   )
-    .map(
-      (n, i) =>
-        `<text class="digits" y="${Y(i + 2) + 38}" x="${Array.from({ length: 80 }, (_, c) => X(c)).join(' ')}">${String(n).repeat(80)}</text>`,
-    )
-    .join(
-      '',
-    )}<text class="typed" y="130" x="${Array.from({ length: 80 }, (_, c) => X(c)).join(' ')}"></text></g></svg>`,
+    .map((n, i) => `<text class="digits" y="${Y(i + 2) + 38}" x="${COLUMNS}">${String(n).repeat(80)}</text>`)
+    .join('')}<path class="holes"/><text class="typed" y="130" x="${COLUMNS}"></text></svg>`,
 );
-const cut = $('#cut path'),
+const glow = $('.holes', card),
   typed = $('.typed', card);
 // Operators used to punch “banner” cards, with the holes drawing big letters.
 const name = dotsOf(t`THE MUSEUM`),
   left = Math.round((80 - name.width) / 2),
   banner = name.dots.map(([c, r]) => [c + left, r + 3]);
-const put = (holes) => cut.setAttribute('d', EDGE + holes.map(hole).join(''));
-
 const input = $('#punch-text'),
   say = $('#punch-say'),
   hint = t`One column per character, in the code of the IBM 029 keypunch, from 1964.`;
-let upTo = 80; // columns of the banner already punched
 function drawCard() {
   const text = plain(input.value);
   typed.textContent = text;
   if (!text) {
-    put(banner.filter(([c]) => c < upTo));
+    put(banner);
     say.textContent = hint;
     return;
   }
@@ -60,72 +51,70 @@ function drawCard() {
 }
 input.addEventListener('input', drawCard);
 $('#punch').addEventListener('submit', (e) => e.preventDefault());
-drawCard();
 
-// ---------- the sky behind the card ----------
-const sky = $('#hero-sky'),
-  g = sky.getContext('2d');
-let stars = [],
-  w = 0,
-  h = 0,
+// ---------- the holes are light: points that gather wherever the card is punched ----------
+const sky = $('#hero-light'),
+  g = sky.getContext('2d'),
+  POINTS = innerWidth < 700 ? 2600 : 6000,
+  points = Array.from({ length: POINTS }, () => {
+    const home = [Math.random() * W, Math.random() * H];
+    return { home, at: [...home], to: home, size: 0.4 + Math.random() ** 3, pace: 2 + Math.random() * 5 };
+  });
+let w = 0,
   dpr = 1,
-  lean = 0,
-  to = 0,
   on = false,
-  greeted = false,
   last = 0;
+function put(holes) {
+  const each = Math.min(60, Math.floor(POINTS / Math.max(1, holes.length)));
+  points.forEach((p, i) => {
+    const hole = i < holes.length * each && holes[i % holes.length];
+    p.free = !hole; // the ones left over float around as stars
+    p.to = hole
+      ? [X(hole[0]) + (Math.random() - 0.5) * 64, Y(hole[1]) + (Math.random() - 0.5) * 136]
+      : p.home;
+  });
+  glow.setAttribute('d', holes.map(([c, r]) => `M${X(c) - 30} ${Y(r) - 65}h60v130h-60z`).join(''));
+  if (calm) paint(1e4, 0);
+}
 function sizeSky() {
   dpr = Math.min(2, devicePixelRatio || 1);
   w = sky.clientWidth;
-  h = sky.clientHeight;
   if (!w) return;
   sky.width = w * dpr;
-  sky.height = h * dpr;
-  // dense, because it is only seen through small holes
-  stars = Array.from({ length: Math.round((w * h) / 95) }, () => ({
-    x: Math.random(),
-    y: Math.random(),
-    z: 0.25 + Math.random() ** 3,
-    p: Math.random() * 7,
-  }));
-  paint(0);
+  sky.height = sky.clientHeight * dpr;
+  paint(calm ? 1e4 : 0, 0);
 }
-function paint(now) {
-  g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.clearRect(0, 0, w, h);
-  g.fillStyle = '#fff';
-  for (const s of stars) {
-    const x = (((s.x + (now / 90000 + lean * 0.05) * s.z) % 1) + 1) % 1;
-    g.globalAlpha = Math.min(1, s.z * (0.75 + 0.35 * Math.sin(now / 700 + s.p)));
-    const r = 0.5 + s.z * 1.1;
-    g.fillRect(x * w - r, s.y * h - r, 2 * r, 2 * r);
+function paint(seconds, now) {
+  const k = (w * dpr) / W;
+  g.clearRect(0, 0, sky.width, sky.height);
+  g.fillStyle = '#e8ebf5';
+  for (const p of points) {
+    const ease = 1 - Math.exp(-p.pace * seconds);
+    p.at[0] += (p.to[0] - p.at[0]) * ease;
+    p.at[1] += (p.to[1] - p.at[1]) * ease;
+    const r = p.size * dpr * (p.free ? 0.6 : 1.25);
+    g.globalAlpha = (p.free ? 0.28 : 0.8) + 0.2 * Math.sin(now / 600 + p.home[0]);
+    g.fillRect(p.at[0] * k - r, p.at[1] * k - r, 2 * r, 2 * r);
   }
 }
 function frame(now) {
   if (!on) return;
-  if (upTo < 80) {
-    upTo += Math.min(6, ((now - (last || now)) / 1000) * 70);
-    if (!input.value) drawCard();
-  }
+  paint(Math.min(0.2, (now - last) / 1000), now);
   last = now;
-  lean += (to - lean) * 0.05;
-  paint(now);
   requestAnimationFrame(frame);
 }
+drawCard();
 new ResizeObserver(sizeSky).observe(sky);
 new IntersectionObserver(([e]) => {
   const start = e.isIntersecting && !on && !calm;
   on = e.isIntersecting;
-  last = 0;
   if (!start) return;
-  if (!greeted) upTo = 0; // the first time, the name is punched column by column
-  greeted = true;
+  last = performance.now();
   requestAnimationFrame(frame);
 }).observe(sky);
-$('#hero').addEventListener('pointermove', (e) => (to = e.clientX / innerWidth - 0.5));
 
-// ---------- the drawer: every card carries its own name, really punched ----------
-for (const a of $$('#drawer a')) a.insertAdjacentHTML('beforeend', strip($('.sr', a).textContent, 20));
+// ---------- the doors: each one carries its name, punched in card code ----------
+for (const a of $$('#doors a')) a.insertAdjacentHTML('beforeend', strip($('.sr', a).textContent, 20));
 
 // ---------- the timeline ----------
 const EVENTS = [

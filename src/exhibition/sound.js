@@ -1,6 +1,5 @@
 // The sound of the exhibition. Recordings NASA made in space, slowed down until they
 // turn into drones, over a very low synthesised bed and a long echo.
-import { t } from '../i18n/index.js';
 import { soundKey } from './elements.js';
 
 const SAMPLES = {
@@ -318,22 +317,28 @@ const load = (name) =>
 
 export const soundOn = () => on;
 const fade = (to, time) => play?.master.gain.setTargetAtTime(to, ac.currentTime, time);
-export function setSound(q) {
+// resolves to false when the browser refuses to play
+export async function setSound(q) {
   on = q;
   soundKey.setAttribute('aria-pressed', q);
-  soundKey.setAttribute('aria-label', q ? t`Turn the sound off` : t`Turn the sound on`);
   try {
     if (q && !ac) {
       ac = new AudioContext();
       play = build(ac, load);
       play.mood(mood0);
     }
-    if (!ac) return;
-    if (q) ac.resume();
+    if (!ac) return true;
     fade(q ? VOLUME : 0, q ? 1.2 : 0.3);
+    if (!q) return true;
+    // a blocked context never settles, so it gets a second to answer
+    await Promise.race([ac.resume(), new Promise((ok) => setTimeout(ok, 1000))]);
+    if (ac.state == 'running' || !on) return true;
   } catch {
     ac = play = null; // no audio on this device: the exhibition goes on in silence
   }
+  on = false;
+  soundKey.setAttribute('aria-pressed', false);
+  return false;
 }
 export const hush = () => {
   fade(0, 0.25);

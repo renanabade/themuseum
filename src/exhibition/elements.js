@@ -3,10 +3,14 @@ import { t } from '../i18n/index.js';
 import { $ } from '../ui/dom.js';
 
 const ICONS = {
-  pause: 'M4 3h4v14H4zM12 3h4v14h-4z',
-  play: 'M5 2v16l13-8z',
-  sound: 'M2 7h4l5-4v14l-5-4H2zM13 6.2a5 5 0 0 1 0 7.6M15.2 3.4a9 9 0 0 1 0 13.2',
-  close: 'M4 4l12 12M16 4L4 16',
+  pause: 'M7 4v12M13 4v12',
+  play: 'M6 4l10 6-10 6z',
+  back: 'M5 4v12M15 4l-7 6 7 6z',
+  on: 'M15 4v12M5 4l7 6-7 6z',
+  sound: 'M3 8h3l4-3v10l-4-3H3zM13 7.4a4 4 0 0 1 0 5.2M15.3 5a7.4 7.4 0 0 1 0 10',
+  mute: 'M3 8h3l4-3v10l-4-3H3zM13.5 8l4 4M17.5 8l-4 4',
+  close: 'M5 5l10 10M15 5L5 15',
+  list: 'M6 8l4 4 4-4',
 };
 export const icon = (name) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
 
@@ -21,19 +25,27 @@ root.innerHTML = `<canvas id="show-cloud" aria-hidden="true"></canvas>
   <p id="show-hint" hidden></p>
 </div>
 <div id="show-top">
-  <p id="show-title" hidden></p>
+  <button type="button" id="show-title" aria-haspopup="dialog" hidden></button>
   <a id="show-room" href="#abacus" hidden>${t`See it up close`}</a>
   <button type="button" id="show-lang"></button>
-  <button type="button" id="show-exit">${icon('close')}<span>${t`Leave`}</span></button>
+  <button type="button" id="show-exit" aria-label="${t`Leave`}">${icon('close')}<span>${t`Leave`}</span></button>
 </div>
 <canvas id="show-arrow" aria-hidden="true"></canvas>
+<p id="show-status" role="status"></p>
 <div id="show-foot">
   <div id="show-chapters" role="group" aria-label="${t`Chapters`}"></div>
-  <button type="button" id="show-pause"></button>
-  <button type="button" id="show-speed">1×</button>
-  <button type="button" id="show-sound" aria-pressed="false">${icon('sound')}</button>
-  <button type="button" id="show-mode"></button>
-</div>`;
+  <div id="show-tape">
+    <button type="button" id="show-back">${icon('back')}</button>
+    <button type="button" id="show-pause"></button>
+    <button type="button" id="show-on">${icon('on')}</button>
+  </div>
+  <div id="show-extras">
+    <button type="button" id="show-mode" role="switch"><span>${t`Auto`}</span><i></i></button>
+    <button type="button" id="show-speed">1×</button>
+    <button type="button" id="show-sound"></button>
+  </div>
+</div>
+<dialog id="show-index" aria-label="${t`Chapters`}"></dialog>`;
 
 const get = (id) => $('#show-' + id);
 export const stage = get('stage'),
@@ -51,4 +63,8 @@ export const stage = get('stage'),
   request = get('ask'),
   hint = get('hint'),
   arrowCanvas = get('arrow'),
-  title = get('title');
+  title = get('title'),
+  status = get('status'),
+  backKey = get('back'),
+  onKey = get('on'),
+  index = get('index');

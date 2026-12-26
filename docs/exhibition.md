@@ -75,3 +75,13 @@ A bone from the Congo kept a count for 20,000 years and lost what was being coun
 10. The network: [LOGIN and LO](https://www.npr.org/2009/10/29/114280698/lo-and-behold-a-communication-revolution), [ARPANET](https://en.wikipedia.org/wiki/ARPANET), [the 1989 proposal](https://www.w3.org/History/1989/proposal.html), [“Vague but exciting”](https://info.cern.ch/Proposal.html)
 11. The examples: [Rosenblatt's perceptron](https://news.cornell.edu/node/313946), [what the Times printed](https://en.wikipedia.org/wiki/Perceptron), [AlexNet](https://en.wikipedia.org/wiki/AlexNet)
 12. The next word: [GPT-3, section 3.9.1](https://arxiv.org/abs/2005.14165)
+
+## Using it
+
+The exhibition was checked against [Nielsen's ten usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/). These are the rules that came out of it:
+
+- **Show where people are.** The bar names the chapter and the minutes left. Pausing, changing the mode or a sound the browser blocks all leave a message.
+- **Let them go back.** Any chapter can be restarted, skipped or picked from the list, and leaving keeps the place.
+- **One look for one meaning.** A frame of particles is a button. Red is what is in action now. Nothing else is red.
+- **Names, not memory.** Chapters show their names, and the keyboard shortcuts are written in the list of chapters.
+- **Ask in the middle.** The piece, the sentence and the button share one centre line, so the eye and the hand travel little.

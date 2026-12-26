@@ -34,7 +34,7 @@ npm run lint
 npm run build    # writes the site to dist/
 ```
 
-The result is a folder of static files. Any host will do, in any subfolder.
+The result is a folder of static files. Any host will do, in any subfolder. `npm run deploy` tests, builds and publishes to Cloudflare with the settings in `wrangler.jsonc`.
 
 ## Find your way
 
@@ -43,11 +43,13 @@ The result is a folder of static files. Any host will do, in any subfolder.
 | `src/machines/`   | The machines as plain functions, with nothing about the screen. This is what tests cover                                             |
 | `src/rooms/`      | One file per room: drawing and controls                                                                                              |
 | `src/exhibition/` | The exhibition. `scenes/` has one file per chapter                                                                                   |
-| `src/ui/`         | What the rooms share: the step player, the dot-matrix lettering, the punched cards                                                   |
+| `src/ui/`         | What the rooms share: the step player, the dot-matrix lettering, the punched cards, the frames of light                              |
 | `src/i18n/`       | The translation. Everything is written in English, and `pt/` holds the Portuguese                                                    |
 | `src/styles/`     | One stylesheet for the museum and one for the exhibition                                                                             |
-| `tools/`          | Training the language model, taking the pictures, publishing                                                                         |
+| `tools/`          | Training the language model, taking the pictures, listing the licences                                                               |
 | `docs/`           | [The exhibition](docs/exhibition.md): story, sources, how to write a scene. [The particles](docs/particles.md): how the engine works |
+
+The site opens in Portuguese for browsers set to Portuguese and in English for the rest. The button at the top changes it and remembers the choice.
 
 It is plain JavaScript with [Vite](https://vite.dev). [three.js](https://threejs.org) draws the particles, and it only loads with the exhibition. Without WebGL, or for people who ask for less motion, a lighter 2D engine takes over.
 
