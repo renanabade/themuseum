@@ -6,7 +6,7 @@ A museum of computing where the machines work. They run in your browser and you 
 
 ![The entrance: the name of the museum written in light](docs/images/entrance.jpg)
 
-It opens with an exhibition made of light. You pick a number and something to count, say 7 fish, and that count travels through 20,000 years: a notched bone, an abacus, Pascal's wheels, punched cards, a logic gate on a kitchen table, Turing's tape, Enigma, the first program kept in memory, the network and a language model. It takes about 12 minutes. You can work the machines yourself or just watch.
+It opens with an exhibition made of light. You pick a number and something to count, say 7 fish, and that count travels through 20,000 years: a notched bone, an abacus, Pascal's wheels, punched cards, a logic gate on a kitchen table, Turing's tape, Enigma, the first program kept in memory, the network and a language model. You can work the machines yourself or just watch.
 
 | ![A circuit with two switches, a lit bulb and the name AND](docs/images/gate.jpg) | ![The rotors of Enigma sending a letter back through the wires](docs/images/enigma.jpg) |
 | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |

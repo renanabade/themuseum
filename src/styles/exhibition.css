@@ -426,12 +426,6 @@
 #show a[hidden] {
   display: none;
 }
-#show-title span,
-#show-title small {
-  color: var(--dim);
-  font-size: 1em;
-  font-variant-numeric: tabular-nums;
-}
 #show-title b {
   font-weight: 480;
 }
@@ -619,10 +613,8 @@
 #show-index ol {
   columns: 2;
   column-gap: 2.4rem;
-  counter-reset: chapter;
 }
 #show-index li {
-  counter-increment: chapter;
   break-inside: avoid;
 }
 #show-index li button {
@@ -633,12 +625,6 @@
   align-items: baseline;
   gap: 0.7rem;
   text-align: left;
-}
-#show-index li button::before {
-  content: counter(chapter);
-  min-width: 1.4em;
-  color: var(--dim);
-  font-variant-numeric: tabular-nums;
 }
 #show-index b {
   font-weight: 420;
@@ -651,8 +637,7 @@
 #show-index button:hover {
   color: #fff;
 }
-#show-index [aria-current],
-#show-index [aria-current]::before {
+#show-index [aria-current] {
   color: var(--hot) !important;
   text-shadow: var(--burn);
 }
@@ -709,8 +694,7 @@
   #show-top {
     gap: 0.8rem;
   }
-  #show.tour #show-exit span,
-  #show-title small {
+  #show.tour #show-exit span {
     display: none;
   }
   #show-title {

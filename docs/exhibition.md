@@ -80,7 +80,7 @@ A bone from the Congo kept a count for 20,000 years and lost what was being coun
 
 The exhibition was checked against [Nielsen's ten usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/). These are the rules that came out of it:
 
-- **Show where people are.** The bar names the chapter and the minutes left. Pausing, changing the mode or a sound the browser blocks all leave a message.
+- **Show where people are.** The bar names the chapter, and a row of lights shows how far along it is. The site never says how many chapters there are or how long they take: a number up front makes the visit sound like homework. Pausing, changing the mode or a sound the browser blocks all leave a message.
 - **Let them go back.** Any chapter can be restarted, skipped or picked from the list, and leaving keeps the place.
 - **One look for one meaning.** A frame of particles is a button. Red is what is in action now. Nothing else is red.
 - **Names, not memory.** Chapters show their names, and the keyboard shortcuts are written in the list of chapters.

@@ -14,9 +14,8 @@ export default {
   sound: 'som',
   leave: 'sai',
   Space: 'Espaço',
-  '{0} min left': 'mais {0} min',
   'Turning on the lights…': 'Acendendo as luzes…',
-  'Back to chapter {0}': 'Voltar ao capítulo {0}',
+  'Back to the exhibition': 'Voltar à exposição',
   Paused: 'Pausado',
   'Automatic: the machines move by themselves': 'Automático: as máquinas andam sozinhas',
   'Your turn: touch the machines': 'Sua vez: toque nas máquinas',
@@ -44,8 +43,8 @@ export default {
   'Automatic visit': 'Visita automática',
   'you touch the pieces': 'você toca nas peças',
   'they move by themselves': 'elas andam sozinhas',
-  '{0} chapters, about {1} minutes. You can pause, speed up or change your mind at any point.':
-    '{0} capítulos, uns {1} minutos. Dá para pausar, acelerar ou mudar de ideia no meio.',
+  'You can pause, speed up or change your mind at any point.':
+    'Dá para pausar, acelerar ou mudar de ideia no meio.',
   'Take a guess': 'Dê um palpite',
   'Yes.': 'Isso.',
   'Not this time.': 'Não desta vez.',

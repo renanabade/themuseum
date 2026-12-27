@@ -60,10 +60,6 @@ import { scenes } from './scenes/index.js';
 
 const SPEEDS = [1, 1.5, 2, 0.75];
 let speed = 0;
-// how long each chapter takes on automatic, measured at 1×
-const SECONDS = [33, 36, 39, 45, 86, 60, 91, 73, 53, 67, 75, 60, 15],
-  minutesFrom = (i) =>
-    Math.max(1, Math.round(SECONDS.slice(i).reduce((a, b) => a + b, 0) / 60 / SPEEDS[speed]));
 const html = document.documentElement,
   behind = document.querySelectorAll('#bar,main,footer');
 const isOpen = () => html.classList.contains('in-show');
@@ -102,7 +98,7 @@ function tellStatus(txt, stay = false) {
 chapters.innerHTML = scenes
   .map(
     (c, i) =>
-      `<button type="button" data-c="${i}" aria-label="${i + 1}. ${c.title}"><i></i><span>${c.title}</span></button>`,
+      `<button type="button" data-c="${i}" aria-label="${c.title}"><i></i><span>${c.title}</span></button>`,
   )
   .join('');
 index.innerHTML = `<header><h2>${t`Chapters`}</h2><button type="button" data-close aria-label="${t`Close`}">${icon('close')}</button></header>
@@ -147,10 +143,6 @@ function newTurn() {
   line.textContent = '';
   return ++turn;
 }
-const showTime = () => {
-  const small = title.querySelector('small');
-  if (small) small.textContent = t`${minutesFrom(left)} min left`;
-};
 const touring = (q) => {
   roomLink.hidden = title.hidden = !q;
   langKey.hidden = q;
@@ -186,8 +178,7 @@ async function play(i) {
       left = i;
       began = performance.now();
       remember();
-      title.innerHTML = `<span>${i + 1}/${scenes.length}</span> <b>${c.title}</b>${icon('list')}<small></small>`;
-      showTime();
+      title.innerHTML = `<b>${c.title}</b>${icon('list')}`;
       onKey.disabled = i == scenes.length - 1;
       index.querySelectorAll('[aria-current]').forEach((b) => b.removeAttribute('aria-current'));
       index.querySelector(`[data-c="${i}"]`).setAttribute('aria-current', 'step');
@@ -309,7 +300,7 @@ async function entrance() {
       b.onclick = () => ok(true);
       tag(-200, 172, t`you touch the pieces`, 'small');
       tag(200, 172, t`they move by themselves`, 'small');
-      hint.textContent = t`${scenes.length} chapters, about ${minutesFrom(0)} minutes. You can pause, speed up or change your mind at any point.`;
+      hint.textContent = t`You can pause, speed up or change your mind at any point.`;
       hint.hidden = false;
     });
     if (me != turn) return;
@@ -360,7 +351,7 @@ function close(to) {
   go(to);
   returnTo?.focus?.({ preventScroll: true });
   // the way back is where the exhibition link always was
-  backLink.textContent = left ? t`Back to chapter ${left + 1}` : t`Exhibition`;
+  backLink.textContent = left ? t`Back to the exhibition` : t`Exhibition`;
   dispatchEvent(new Event('museum:open'));
 }
 
@@ -417,7 +408,6 @@ speedKey.addEventListener('click', () => {
   setSpeed(v);
   speedKey.textContent = num(v) + '×';
   name(speedKey, t`Speed` + ' ' + speedKey.textContent);
-  showTime();
   tellStatus(t`Speed` + ' ' + speedKey.textContent);
 });
 soundKey.addEventListener('click', () => turnSound(!soundOn()));
