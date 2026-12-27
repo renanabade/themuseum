@@ -208,6 +208,27 @@ select {
   background: var(--light);
   border-color: var(--light);
 }
+#bar .repo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  color: var(--dim);
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+#bar .repo-icon:hover {
+  color: var(--light);
+  background: var(--veil);
+}
+#bar .repo-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: currentColor;
+}
 #bar-rooms {
   display: none;
 }
@@ -1815,18 +1836,73 @@ main > section {
   color: var(--light);
 }
 footer {
-  padding: 4.5rem var(--side) max(2.8rem, env(safe-area-inset-bottom));
+  padding: 4rem var(--side) max(2.8rem, env(safe-area-inset-bottom));
   max-width: calc(var(--max) + 2 * var(--side));
   margin: 2rem auto 0;
   border-top: 1px solid var(--hairline);
   color: var(--dim);
   font-size: 0.9rem;
 }
-footer p:first-child {
+.colophon {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 2rem;
+  justify-content: space-between;
   align-items: center;
+  gap: 1rem 2rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 1rem;
+}
+.colophon .author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+.colophon .author a {
+  color: var(--light);
+  font-weight: 500;
+  text-decoration: underline 1px var(--faint);
+}
+.colophon .author a:hover {
+  text-decoration-color: var(--light);
+}
+.colophon .sep {
+  color: var(--muted);
+  margin-inline: 0.2rem;
+}
+.colophon-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.4rem;
+}
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.95rem;
+  border: 1px solid var(--faint);
+  border-radius: 999px;
+  background: rgb(243 239 230 / 0.04);
+  color: var(--light);
+  text-decoration: none;
+  font-size: 0.86rem;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.repo-link:hover {
+  border-color: var(--light);
+  background: var(--light);
+  color: var(--night);
+}
+.repo-link svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: currentColor;
+  flex: none;
 }
 footer [data-lang] {
   text-decoration: underline;

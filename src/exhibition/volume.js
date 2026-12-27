@@ -153,8 +153,8 @@ export async function portrait(id, name, height, m) {
           i = (y | 0) * W + (x | 0);
         if (((t * 0.5497004779) % 1) * highest < weight[i])
           v.push({
-            x: (x - W / 2) * k,
-            y: (SIDE / 2 - y) * k,
+            x: (x + (Math.random() - 0.5) * 1.8 - W / 2) * k,
+            y: (SIDE / 2 - (y + (Math.random() - 0.5) * 1.8)) * k,
             z: relief[i] * height + normal() * 1.5,
             tone: 1,
           });
