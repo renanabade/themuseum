@@ -67,7 +67,7 @@ async function shrinking() {
 
 export default {
   title: t`The pointer`,
-  when: '1947',
+  when: '1947–1956',
   room: '#memory',
   async play() {
     await shrinking();

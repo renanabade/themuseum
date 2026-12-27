@@ -37,7 +37,7 @@
   </head>
   <body>
     <header id="bar">
-      <a class="brand" href="#hall" aria-label="The Museum" data-t-attr="aria-label" data-dots>The Museum</a>
+      <a class="brand" href="#hall" aria-label="The Museum" data-t-attr="aria-label" data-t>The Museum</a>
       <button type="button" id="bar-rooms" aria-expanded="false" aria-controls="bar-nav" data-t>Rooms</button>
       <nav id="bar-nav" aria-label="Rooms" data-t-attr="aria-label">
         <a href="#abacus" data-t>Abacus</a>
@@ -53,60 +53,68 @@
 
     <main>
       <section id="hall">
-        <div id="hero">
-          <canvas id="hero-light" aria-hidden="true"></canvas>
-          <div id="hero-card"><h1 data-t>The Museum of Computing</h1></div>
-        </div>
-        <div class="welcome">
-          <div class="pitch">
-            <p data-t>
-              A museum of computing where the machines work. They run in your browser and you can put your
-              hands on all of them.
-            </p>
-            <button type="button" class="go" data-show data-t>Start with the exhibition</button>
+        <div class="hall-hero">
+          <div class="hall-intro">
+            <h1 data-t>The Museum of Computing</h1>
+            <div class="pitch">
+              <p data-t>
+                A museum of computing where the machines work. They run in your browser and you can put your
+                hands on all of them.
+              </p>
+              <button type="button" class="go" data-show data-t>Start with the exhibition</button>
+            </div>
           </div>
-          <form id="punch" autocomplete="off">
-            <label for="punch-text" data-t>Punch your own card</label>
-            <input id="punch-text" maxlength="80" spellcheck="false" autocapitalize="characters" />
-            <p id="punch-say" aria-live="polite"></p>
-          </form>
+
+          <div class="vitrine">
+            <div id="hero">
+              <canvas id="hero-light" aria-hidden="true"></canvas>
+              <div id="hero-card"></div>
+            </div>
+            <form id="punch" autocomplete="off">
+              <label for="punch-text" data-t>Punch your own card</label>
+              <div class="punch-field">
+                <input id="punch-text" maxlength="80" spellcheck="false" autocapitalize="characters" />
+                <p id="punch-say" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
         </div>
 
         <h2 class="sr" id="rooms" data-t>Rooms</h2>
         <ol id="doors">
           <li style="--tint: #4a3a1c">
             <a href="#abacus"
-              ><h3 data-t data-dots>Abacus</h3>
+              ><h3 data-t>Abacus</h3>
               <p data-t>The beads hold the number. You do the carrying.</p></a
             >
           </li>
           <li style="--tint: #1d4030">
             <a href="#gates"
-              ><h3 data-t data-dots>Logic gates</h3>
+              ><h3 data-t>Logic gates</h3>
               <p data-t>Switches that make decisions, and five of them that add.</p></a
             >
           </li>
           <li style="--tint: #4a231c">
             <a href="#turing"
-              ><h3 data-t data-dots>Turing machine</h3>
+              ><h3 data-t>Turing machine</h3>
               <p data-t>A tape, a head and a table of rules.</p></a
             >
           </li>
           <li style="--tint: #1b3350">
             <a href="#enigma"
-              ><h3 data-t data-dots>Enigma</h3>
+              ><h3 data-t>Enigma</h3>
               <p data-t>Scramble a message, then break it.</p></a
             >
           </li>
           <li style="--tint: #33304a">
             <a href="#memory"
-              ><h3 data-t data-dots>Memory</h3>
+              ><h3 data-t>Memory</h3>
               <p data-t>Sorting, pointers and recursion, one step at a time.</p></a
             >
           </li>
           <li style="--tint: #452c33">
             <a href="#llm"
-              ><h3 data-t data-dots>Language model</h3>
+              ><h3 data-t>Language model</h3>
               <p data-t>A real one, small enough to see all of it.</p></a
             >
           </li>
@@ -119,7 +127,7 @@
       </section>
 
       <section class="room" id="abacus" style="--tint: #4a3a1c" hidden>
-        <h2 data-t data-dots>Abacus</h2>
+        <h2 data-t>Abacus</h2>
         <div class="stage" id="ab-stage"></div>
         <div class="panel">
           <div id="ab-player"></div>
@@ -156,7 +164,7 @@
       </section>
 
       <section class="room" id="gates" style="--tint: #1d4030" hidden>
-        <h2 data-t data-dots>Logic gates</h2>
+        <h2 data-t>Logic gates</h2>
         <div class="text">
           <p data-t>
             In 1854 George Boole published an algebra where everything is either true or false. In 1937 Claude
@@ -186,7 +194,7 @@
       </section>
 
       <section class="room" id="turing" style="--tint: #4a231c" hidden>
-        <h2 data-t data-dots>Turing machine</h2>
+        <h2 data-t>Turing machine</h2>
         <div
           class="keys"
           id="tu-pick"
@@ -216,7 +224,7 @@
       </section>
 
       <section class="room" id="enigma" style="--tint: #1b3350" hidden>
-        <h2 data-t data-dots>Enigma</h2>
+        <h2 data-t>Enigma</h2>
         <div class="text">
           <p data-t>
             Press a key and follow the current. It crosses three rotors, bounces off a reflector and comes
@@ -293,7 +301,7 @@
       </section>
 
       <section class="room" id="memory" style="--tint: #33304a" hidden>
-        <h2 data-t data-dots>Memory</h2>
+        <h2 data-t>Memory</h2>
         <div
           class="keys"
           id="me-pick"
@@ -318,7 +326,7 @@
       </section>
 
       <section class="room" id="llm" style="--tint: #452c33" hidden>
-        <h2 data-t data-dots>Language model</h2>
+        <h2 data-t>Language model</h2>
         <div class="text">
           <p data-t>
             A language model answers one question over and over: what is the next word? This one is real. It

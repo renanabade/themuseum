@@ -1,20 +1,20 @@
-/* The exhibition: a dark room where everything is made of light, the page included.
-   Nothing here is an opaque block. Text is thin and glows a little, buttons are frames of
-   particles (frames.js) and controls are drawn with a line. Two colours: the silver of the
-   particles, and --hot for what is in action now. particles.js decides the layout. */
+/* The exhibition: a dark contemporary gallery where machines are sculpted from light,
+   paired with editorial serif narration and crisp architectural HUD controls. */
 #show {
-  --top: max(0.5rem, env(safe-area-inset-top));
-  --foot: max(0.4rem, env(safe-area-inset-bottom));
+  --top: max(0.8rem, env(safe-area-inset-top));
+  --foot: max(0.65rem, env(safe-area-inset-bottom));
   position: fixed;
   inset: 0;
   z-index: 20;
   height: 100dvh;
   overflow: hidden;
-  background: var(--night);
+  --soft: #c6c1b5; /* small text on black: quieter than the narration, still easy to read */
+  background: #000;
   color: var(--light);
-  font-weight: 380;
-  letter-spacing: 0.012em;
-  text-shadow: var(--glow);
+  font-weight: 400;
+  letter-spacing: 0.003em;
+  text-shadow: 0 1px 12px rgb(4 4 6 / 0.85);
+  -webkit-font-smoothing: antialiased;
   opacity: 0;
   visibility: hidden;
   outline: 0;
@@ -41,20 +41,18 @@
   text-decoration: none;
   touch-action: manipulation;
 }
-/* icons are a thin line of light */
 #show button > svg {
-  width: 1.4rem;
-  height: 1.4rem;
+  width: 1.3rem;
+  height: 1.3rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.3;
+  stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
   flex: none;
-  filter: drop-shadow(0 0 4px rgb(190 200 235 / 0.5));
 }
 #show :focus-visible {
-  outline: 1px solid var(--light);
+  outline: 1.5px solid var(--light);
   outline-offset: 4px;
 }
 #show-cloud {
@@ -95,63 +93,98 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  font-size: clamp(1.4rem, 2.3vw, 2.2rem);
+  font-size: clamp(1.35rem, 2.2vw, 2.1rem);
   font-weight: 420;
   line-height: 1.05;
   transition:
-    transform 0.3s,
-    color 0.3s;
+    transform 0.25s,
+    color 0.25s;
 }
 #show-stage .light:hover {
-  transform: translate(-50%, -50%) scale(1.12);
+  transform: translate(-50%, -50%) scale(1.1);
   color: #fff;
 }
 #show-stage .light.pick {
-  font-size: clamp(1.15rem, 1.8vw, 1.7rem);
+  font-family: var(--sans);
+  font-size: clamp(1.15rem, 1.8vw, 1.65rem);
+  font-weight: 400;
 }
 #show-stage .tag {
-  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  font-size: clamp(0.95rem, 1.35vw, 1.35rem);
   font-weight: 420;
   white-space: nowrap;
   pointer-events: none;
 }
 #show-stage .tag.small {
-  font-size: clamp(0.82rem, 1vw, 1.1rem);
+  font-family: var(--code);
+  font-size: clamp(0.82rem, 1.08vw, 1.12rem);
   font-weight: 400;
-  color: var(--dim);
+  color: var(--soft);
 }
 #show-stage .tag.big {
-  font-size: clamp(1.7rem, 3vw, 3rem);
+  font-family: var(--sans);
+  font-size: clamp(1.7rem, 3vw, 2.9rem);
   font-weight: 340;
+  letter-spacing: -0.02em;
 }
 #show-stage .tag.new,
 #show-stage .tag.on {
   color: var(--hot);
   text-shadow: var(--burn);
 }
-/* text that belongs to a drawing: --t is its size in pixels */
 #show-stage .digit {
+  font-family: var(--code);
   font-size: var(--t);
-  font-weight: 460;
+  font-weight: 400;
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
+/* the open Enigma wheel: letters, faint wires and the one in use */
+#show-stage .drawing {
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+.drawing line {
+  stroke: rgb(243 239 230 / 0.3);
+  stroke-width: 1.1;
+}
+.drawing text {
+  fill: var(--soft);
+  stroke: none;
+  font-family: var(--code);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.drawing line.on {
+  stroke: var(--hot);
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 5px var(--hot));
+}
+.drawing text.on {
+  fill: var(--hot);
+}
 #show-stage .board {
   width: max-content;
   max-width: 92vw;
-  font-size: clamp(0.88rem, 1.15vw, 1.25rem);
-  line-height: 1.3;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: rgb(5 5 7 / 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--code);
+  font-size: clamp(0.82rem, 1vw, 1rem);
+  line-height: 1.4;
 }
 .board p {
-  padding: 0.2rem 0.7rem;
-  color: var(--dim);
+  padding: 0.2rem 0.5rem;
+  color: var(--soft);
 }
 .board .on {
   color: var(--hot);
-  text-shadow: var(--burn);
 }
-/* photos are projected in the dark: no colour of their own, and no hard edge */
 #show-stage .photo {
   margin: 0;
   text-align: center;
@@ -163,18 +196,24 @@
   max-height: var(--h);
   max-width: var(--l);
   margin-inline: auto;
-  filter: grayscale(1) contrast(1.08) brightness(0.7);
+  filter: grayscale(1) contrast(1.08) brightness(0.78);
   mask:
     linear-gradient(90deg, transparent, #000 7% 93%, transparent),
     linear-gradient(transparent, #000 7% 93%, transparent);
   mask-composite: intersect;
 }
+.photo {
+  display: grid;
+  justify-items: center;
+}
 .photo figcaption {
-  margin: 0.2rem auto 0;
+  margin-top: 0.35rem;
+  width: max-content;
   max-width: var(--l);
-  font-size: 0.8rem;
-  line-height: 1.35;
-  color: var(--dim);
+  font-family: var(--code);
+  font-size: clamp(0.8rem, 0.98vw, 0.98rem);
+  line-height: 1.4;
+  color: var(--soft);
 }
 #show-stage .ahead {
   width: max-content;
@@ -184,19 +223,23 @@
 }
 .ahead .dots {
   justify-content: center;
-  font-size: clamp(2.1rem, 6vw, 5.5rem);
-  filter: drop-shadow(0 0 0.09em rgb(200 210 240 / 0.55));
+  font-size: clamp(2.1rem, 5.5vw, 5rem);
+  color: var(--light);
+  filter: drop-shadow(0 0 0.08em rgb(243 239 230 / 0.45));
 }
 .ahead small {
   display: block;
-  margin-bottom: 1.1rem;
-  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  margin-bottom: 1rem;
+  font-family: var(--code);
+  font-size: clamp(0.88rem, 1.15vw, 1.1rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--dim);
 }
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.12);
+    transform: translate(-50%, -50%) scale(0.16);
   }
   35% {
     opacity: 1;
@@ -207,120 +250,150 @@
   }
   to {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(2.6);
+    transform: translate(-50%, -50%) scale(2.4);
   }
 }
 
-/* the window over an Enigma wheel: the letter in the middle is the position */
+/* Enigma wheel window */
 #show-stage .dial {
   display: flex;
   align-items: center;
   gap: 0.35em;
-  font-size: clamp(0.85rem, 1.25vw, 1.4rem);
+  font-family: var(--code);
+  font-size: clamp(0.85rem, 1.15vw, 1.25rem);
   color: var(--dim);
 }
 .dial i {
   font-style: normal;
 }
 .dial b {
-  min-width: 1.5em;
-  padding: 0.05em 0.3em;
+  min-width: 1.55em;
+  padding: 0.08em 0.32em;
   border: 1px solid var(--faint);
+  border-radius: 6px;
+  background: rgb(5 5 7 / 0.8);
   color: var(--light);
-  font-size: 1.35em;
-  font-weight: 480;
+  font-size: 1.3em;
+  font-weight: 500;
   text-align: center;
 }
 .dial.turned b {
   color: var(--hot);
   border-color: var(--hot);
-  text-shadow: var(--burn);
 }
 
-/* ---------- the text ---------- */
+/* ---------- narration & controls ---------- */
 #show-text {
   position: absolute;
   inset: var(--text) 0 auto;
-  padding-inline: var(--side);
+  padding: 0.4rem var(--side) 1.2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
+  gap: 1rem;
   text-align: center;
 }
 #show-line {
   max-width: 34em;
-  font-size: clamp(1.2rem, 0.85rem + 0.95vw, 2.1rem);
-  line-height: 1.32;
+  font-family: var(--sans);
+  font-size: clamp(1.2rem, 0.9rem + 0.9vw, 1.95rem);
+  font-weight: 360;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+  color: var(--light);
+  text-shadow:
+    0 2px 18px rgb(0 0 0 / 0.92),
+    0 0 32px rgb(0 0 0 / 0.65);
   text-wrap: balance;
 }
 #show-line span {
   display: inline-block;
-  animation: word 0.9s both;
+  animation: word 0.75s both;
 }
-/* each word gathers like the particles do */
 @keyframes word {
   from {
     opacity: 0;
-    filter: blur(5px);
+    filter: blur(4px);
   }
 }
 #show-ask {
-  color: #ff8a70;
-  text-shadow: var(--burn);
+  font-family: var(--code);
+  font-size: 0.94rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--hot);
 }
 #show-hint {
-  color: var(--dim);
+  color: var(--soft);
+  font-size: 0.94rem;
+  letter-spacing: 0.01em;
   max-width: 34em;
 }
 #show-choices {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem 1.2rem;
+  gap: 0.75rem 0.9rem;
 }
-/* the frame of particles goes on top of this faint line, which is all there is
-   before they arrive and for whoever asked for less motion */
 #show-choices button,
 #show #show-next {
-  min-height: 3rem;
-  padding: 0.5rem 1.4rem;
-  border: 1px solid rgb(200 206 226 / 0.14);
-  border-radius: 8px;
-  background: rgb(8 8 11 / 0.45);
+  min-height: 2.85rem;
+  padding: 0.6rem 1.45rem;
+  border: 1px solid var(--faint);
+  border-radius: 999px;
+  background: rgb(5 5 7 / 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 450;
+  letter-spacing: 0.005em;
+  color: var(--light);
+  text-shadow: none;
   transition:
-    color 0.2s,
-    text-shadow 0.2s;
+    color 0.18s,
+    border-color 0.18s,
+    background 0.18s,
+    transform 0.18s;
 }
 #show-choices button {
-  animation: show-up 0.6s both;
+  animation: show-up 0.55s both;
 }
 #show-choices .main {
-  color: #fff;
-  font-weight: 480;
+  background: var(--light);
+  border-color: var(--light);
+  color: var(--night);
+  font-weight: 540;
 }
-#show-choices button:hover,
+#show-choices .main:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--night);
+  transform: translateY(-1px);
+}
+#show-choices button:not(.main):hover,
 #show #show-next:hover {
   color: #fff;
-  text-shadow: var(--burn);
+  border-color: rgb(243 239 230 / 0.55);
+  background: rgb(243 239 230 / 0.12);
+  transform: translateY(-1px);
 }
 .progress {
   width: min(20rem, 70vw);
   height: 2px;
-  margin-block: 1.4rem;
-  background: var(--faint);
+  margin-block: 1.2rem;
+  background: var(--hairline);
 }
 .progress i {
   display: block;
   height: 100%;
   background: var(--hot);
-  box-shadow: 0 0 12px var(--hot);
   transform-origin: left;
 }
 #show #show-next {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.5s;
+  transition: opacity 0.45s;
 }
 #show.ready:not(.alone) #show-next {
   opacity: 1;
@@ -330,15 +403,14 @@
 #show:not(.tour) #show-next {
   display: none;
 }
-/* whatever can be touched now has the same ring */
 .acting .light::after {
   content: '';
   position: absolute;
   inset: 0;
   border: 1px solid var(--hot);
   box-shadow:
-    0 0 14px rgb(255 84 54 / 0.5),
-    inset 0 0 14px rgb(255 84 54 / 0.25);
+    0 0 12px rgb(235 82 52 / 0.45),
+    inset 0 0 12px rgb(235 82 52 / 0.2);
   border-radius: inherit;
   animation: ring 1.7s infinite;
 }
@@ -358,8 +430,9 @@
 .chances {
   display: grid;
   text-align: left;
-  gap: 0.3rem;
-  font-size: clamp(0.95rem, 1.2vw, 1.3rem);
+  gap: 0.35rem;
+  font-family: var(--sans);
+  font-size: clamp(0.95rem, 1.15vw, 1.2rem);
 }
 .chances p {
   display: grid;
@@ -373,7 +446,6 @@
 .chances i {
   height: 3px;
   background: var(--light);
-  box-shadow: 0 0 10px rgb(190 200 235 / 0.6);
   transform: scaleX(max(0.02, var(--v)));
   transform-origin: left;
 }
@@ -382,55 +454,72 @@
 }
 .chances .on i {
   background: var(--hot);
-  box-shadow: 0 0 12px var(--hot);
 }
 
-/* the label the bone never had; its edge is a frame of particles too */
+/* the museum label at the end of the tour */
 #show-label {
-  padding: 0.7rem 1.6rem 0.9rem;
-  background: rgb(8 8 11 / 0.45);
-  font-size: clamp(0.95rem, 0.7rem + 0.5vw, 1.25rem);
-  line-height: 1.45;
+  padding: 1.1rem 1.8rem 1.25rem;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: rgb(5 5 7 / 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: var(--sans);
+  font-size: clamp(0.92rem, 0.75rem + 0.38vw, 1.12rem);
+  line-height: 1.55;
+  text-align: left;
+  text-shadow: none;
 }
 #show-label li {
-  animation: word 0.6s both;
+  animation: word 0.55s both;
+  color: var(--soft);
 }
 #show-label li:first-child {
+  font-family: var(--sans);
   font-size: 1.3em;
-  color: #fff;
+  font-weight: 480;
+  line-height: 1.25;
+  margin-bottom: 0.45rem;
+  color: var(--light);
 }
 
-/* ---------- controls ---------- */
+/* ---------- top & bottom gallery HUD ---------- */
 #show-top {
   position: absolute;
   inset: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 1.2rem;
+  gap: 1rem;
   padding: var(--top) var(--side) 0;
+  font-size: 0.88rem;
+  color: var(--dim);
 }
 #show-top a,
 #show-top button,
 #show-tape button,
 #show-extras button {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding: 0;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.4rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
   white-space: nowrap;
+  transition: color 0.18s;
 }
 #show button[hidden],
 #show a[hidden] {
   display: none;
 }
 #show-title b {
+  font-family: var(--sans);
+  font-size: 1rem;
   font-weight: 480;
+  color: var(--light);
 }
 #show-title > svg {
-  width: 1.1rem !important;
+  width: 1rem !important;
 }
 #show-room {
   color: var(--dim) !important;
@@ -443,13 +532,11 @@
 #show-top button:hover,
 #show-top a:hover,
 #show-foot button:hover {
-  color: #fff !important;
-  text-shadow: 0 0 0.8em #fff;
+  color: var(--light) !important;
 }
 #show-lang {
   order: -1;
 }
-/* three groups: where you are, the tape, and how you want it */
 #show-foot {
   position: absolute;
   inset: auto 0 0;
@@ -458,6 +545,8 @@
   align-items: center;
   gap: 1rem;
   padding: 0 var(--side) var(--foot);
+  font-size: 0.86rem;
+  color: var(--dim);
 }
 #show:not(.tour) #show-foot {
   visibility: hidden;
@@ -465,16 +554,15 @@
 #show-chapters {
   display: flex;
   min-width: 0;
-  max-width: 32rem;
-  margin-left: -0.6rem;
+  max-width: 30rem;
+  margin-left: -0.5rem;
 }
-/* chapters are points of light on a line */
 #show-chapters button {
   position: relative;
   flex: 1 1 0;
   min-width: 0;
-  max-width: 2.6rem;
-  height: 2.75rem;
+  max-width: 2.4rem;
+  height: 2.5rem;
   padding: 0;
   display: grid;
   place-items: center;
@@ -483,29 +571,29 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #565967;
+  background: rgb(243 239 230 / 0.22);
   transition:
-    transform 0.3s,
-    background 0.3s;
+    transform 0.25s,
+    background 0.25s;
 }
 #show-chapters .seen i {
-  background: #c9cddb;
-  box-shadow: 0 0 8px rgb(200 210 240 / 0.7);
+  background: rgb(243 239 230 / 0.72);
 }
 #show-chapters [aria-current] i {
   background: var(--hot);
-  box-shadow: 0 0 12px 2px rgb(255 84 54 / 0.75);
   transform: scale(1.7);
 }
 #show-chapters button:hover i {
   background: #fff;
-  transform: scale(1.8);
+  transform: scale(1.7);
 }
 #show-chapters span {
   position: absolute;
   left: 0.6rem;
-  bottom: 90%;
+  bottom: 92%;
   white-space: nowrap;
+  font-size: 0.82rem;
+  color: var(--light);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s;
@@ -515,35 +603,36 @@
 }
 #show-tape {
   display: flex;
-  gap: 0.6rem;
+  gap: 0.5rem;
+  color: var(--light);
 }
 #show-tape button:disabled {
-  opacity: 0.3;
+  opacity: 0.28;
   cursor: default;
 }
 #show-pause > svg {
-  width: 1.8rem !important;
-  height: 1.8rem !important;
+  width: 1.65rem !important;
+  height: 1.65rem !important;
 }
 #show-extras {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 #show-speed {
+  font-family: var(--code);
   font-variant-numeric: tabular-nums;
 }
 #show-sound[aria-pressed='false'] {
-  color: var(--dim);
+  color: var(--muted);
 }
-/* a switch shows which way it is, not what it would do */
 #show-mode {
   margin-right: 0.4rem;
   color: var(--dim);
 }
 #show-mode i {
-  width: 2.1rem;
+  width: 2.05rem;
   height: 1.05rem;
   border: 1px solid currentColor;
   border-radius: 1rem;
@@ -562,53 +651,60 @@
   color: var(--light);
 }
 #show-mode[aria-checked='true'] i::after {
-  transform: translateX(1.05rem);
+  transform: translateX(1rem);
   background: var(--hot);
-  box-shadow: 0 0 10px var(--hot);
 }
 #show-status {
   position: absolute;
-  inset: auto 0 calc(var(--foot) + 3.1rem);
+  inset: auto 0 calc(var(--foot) + 3rem);
   padding-inline: var(--side);
   text-align: center;
+  font-family: var(--code);
+  font-size: 0.82rem;
   color: var(--dim);
   opacity: 0;
-  transition: opacity 0.4s;
+  transition: opacity 0.35s;
   pointer-events: none;
 }
 #show-status.on {
   opacity: 1;
 }
 
-/* ---------- the list of chapters ---------- */
+/* ---------- chapters dialog ---------- */
 #show-index {
   width: min(46rem, 100% - 2 * var(--side));
   max-height: calc(100dvh - 2rem);
   margin: auto;
-  padding: 1rem 1.6rem 1.4rem;
+  padding: 1.4rem 1.8rem 1.6rem;
   border: 1px solid var(--faint);
-  border-radius: 10px;
-  background: rgb(8 8 11 / 0.92);
-  color: inherit;
-  text-shadow: inherit;
+  border-radius: 16px;
+  background: rgb(5 5 7 / 0.96);
+  color: var(--light);
+  text-shadow: none;
   overflow: auto;
 }
 #show-index::backdrop {
-  background: rgb(5 5 8 / 0.6);
+  background: rgb(4 4 6 / 0.72);
+  backdrop-filter: blur(6px);
 }
 #show-index header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 0.6rem;
 }
 #show-index h2 {
-  font-size: 1.3rem;
-  font-weight: 380;
+  font-family: var(--sans);
+  font-size: 1.35rem;
+  font-weight: 420;
+  letter-spacing: -0.015em;
 }
 #show-index [data-close] {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  margin-right: -0.8rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  margin-right: -0.6rem;
 }
 #show-index ol {
   columns: 2;
@@ -619,7 +715,7 @@
 }
 #show-index li button {
   width: 100%;
-  min-height: 2.75rem;
+  min-height: 2.65rem;
   padding: 0.25rem 0;
   display: flex;
   align-items: baseline;
@@ -631,15 +727,15 @@
 }
 #show-index small {
   margin-left: auto;
+  font-family: var(--code);
   color: var(--dim);
-  font-size: 0.9rem;
+  font-size: 0.82rem;
 }
 #show-index button:hover {
   color: #fff;
 }
 #show-index [aria-current] {
   color: var(--hot) !important;
-  text-shadow: var(--burn);
 }
 #show-index dl {
   display: flex;
@@ -647,28 +743,28 @@
   gap: 0.4rem 1.4rem;
   margin-top: 1rem;
   padding-top: 0.9rem;
-  border-top: 1px solid var(--faint);
+  border-top: 1px solid var(--hairline);
   color: var(--dim);
-  font-size: 0.92rem;
+  font-size: 0.85rem;
 }
 #show-index dl div {
   display: flex;
   gap: 0.5rem;
 }
 #show-index dt {
+  font-family: var(--code);
   color: var(--light);
 }
 #show-index dd {
   margin: 0;
 }
-/* no keyboard, no shortcuts */
 @media (hover: none) {
   #show-index dl {
     display: none;
   }
 }
 
-/* ---------- a phone lying down: the piece and the text side by side ---------- */
+/* ---------- landscape phones ---------- */
 #show.side {
   --top: env(safe-area-inset-top);
   --foot: env(safe-area-inset-bottom);
@@ -680,7 +776,7 @@
   gap: 0.6rem;
 }
 #show.side #show-line {
-  font-size: 1.12rem;
+  font-size: 1.35rem;
 }
 #show.side #show-choices {
   gap: 0.6rem;
@@ -689,8 +785,18 @@
   bottom: 2.6rem;
 }
 
-/* ---------- phones held upright ---------- */
+/* ---------- upright phones ---------- */
 @media (max-width: 35rem) {
+  /* long notes break into lines instead of running off the edge */
+  #show-stage .tag.small {
+    width: max-content;
+    max-width: 90vw;
+    font-size: 0.75rem;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
+  }
   #show-top {
     gap: 0.8rem;
   }
@@ -707,7 +813,7 @@
   }
   #show-room {
     margin-left: auto;
-    font-size: 0.92rem !important;
+    font-size: 0.86rem !important;
   }
   #show.tour #show-exit {
     margin-left: 0;
@@ -762,20 +868,19 @@
     columns: 1;
   }
 }
-/* short phones: a little less air, so three lines and two buttons still fit */
 @media (max-width: 35rem) and (max-height: 45rem) {
   #show-text {
     gap: 0.5rem;
   }
   #show-line {
-    font-size: 1.14rem;
+    font-size: 1.3rem;
   }
   #show-choices {
     gap: 0.5rem 0.7rem;
   }
   #show-choices button {
-    min-height: 2.75rem;
-    padding: 0.3rem 1rem;
+    min-height: 2.65rem;
+    padding: 0.35rem 1rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -5,7 +5,7 @@ import { note } from '../sound.js';
 import { buttons, tell, drawing, say, sleep, breath, clear, narrate, put, tag, run } from '../script.js';
 import { amount, message, secret, startKey } from '../choices.js';
 import { num, t } from '../../i18n/index.js';
-import { label, photo } from './common.js';
+import { label, photo, upright } from './common.js';
 
 const RX = [-190, 0, 190], // slow, middle, fast wheel
   GAPS = [300, 95, -95, -292], // where the letter shows between one wheel and the next
@@ -93,7 +93,10 @@ export default {
         wire('come' + i, [RX[i] - 50, BACK], [RX[i] + 50, BACK], 2, { a: 0.35 }),
       ]),
     ]);
-    [t`slow wheel`, t`middle wheel`, t`fast wheel`].forEach((x, i) => tag(RX[i], 150, x, 'small'));
+    for (const [i, x] of [t`slow wheel`, t`middle wheel`, t`fast wheel`].entries()) {
+      const name = tag(RX[i], upright() ? 165 : 150, x, 'small');
+      if (upright()) name.style.maxWidth = '3.6rem'; // two lines, or the three names touch
+    }
     tag(-366, 150, t`mirror`, 'small');
     const p = startKey();
     let windows = p.map((v, i) => windowAt(RX[i], -158, v));

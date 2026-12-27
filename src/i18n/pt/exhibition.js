@@ -216,8 +216,8 @@ export default {
   'Sees 1: writes 0, moves right': 'Viu 1: escreve 0 e anda',
   'Sees a blank: stops': 'Viu casa vazia: para',
   'The tape': 'A fita',
-  'In 1936 a “computer” was a person, paid to do sums with pencil and paper.':
-    'Em 1936, computador era gente, paga para fazer conta com lápis e papel.',
+  'A year before those relays, a “computer” was still a person, paid to do sums with pencil and paper.':
+    'Um ano antes daqueles relés, computador ainda era gente, paga para fazer conta com lápis e papel.',
   'Alan Turing, 23, stripped the job down to a paper tape and a list of rules.':
     'Alan Turing, de 23 anos, reduziu esse trabalho a uma fita de papel e uma lista de regras.',
   'Your {0} is on the tape as {1}. The machine sees one square at a time.':
@@ -328,6 +328,33 @@ export default {
   'Box {0} has {1}.': 'Na gaveta {0} tem {1}.',
   'An address kept in a box is called a pointer. It only works inside one machine.':
     'Endereço guardado em gaveta se chama ponteiro. Só vale dentro da mesma máquina.',
+  // ---------- 09b-order ----------
+  'Order and stack': 'A ordem e a pilha',
+  'Pointers find data, but searching millions of unsorted numbers is still painfully slow.':
+    'Ponteiros acham os dados, mas procurar em milhões de números fora de ordem ainda é lento demais.',
+  'In 1961 Tony Hoare published quicksort: pick one number as a pivot, and split the rest around it.':
+    'Em 1961 Tony Hoare publicou o quicksort: escolha um número como pivô e divida o resto em volta dele.',
+  'Tap {0} to use it as the pivot': 'Toque em {0} para usar como pivô',
+  'Choose {0} as pivot': 'Escolher {0} como pivô',
+  pivot: 'pivô',
+  'Everything smaller moves left, everything larger moves right. Your {0} is already in its final spot.':
+    'O que é menor vai para a esquerda, o que é maior vai para a direita. O seu {0} já está no lugar definitivo.',
+  'Now apply the exact same split to each half.': 'Agora aplique exatamente a mesma divisão em cada metade.',
+  'Sort both halves': 'Ordenar as duas metades',
+  'With a thousand numbers, comparing every pair takes half a million steps. Splitting takes about ten thousand.':
+    'Com mil números, comparar todos os pares dá meio milhão de passos. Dividindo, dá uns dez mil.',
+  'sort all 7 numbers': 'ordenar todos os 7 números',
+  'sort the left half': 'ordenar a metade esquerda',
+  'sort the first 2': 'ordenar os 2 primeiros',
+  'But how does a machine remember the half it left waiting? It piles tasks onto a stack.':
+    'Mas como a máquina lembra da metade que deixou esperando? Ela empilha tarefas numa pilha.',
+  'A function calling itself is recursion. Each call waits on top of the last.':
+    'Uma função chamando a si mesma é recursão. Cada chamada espera em cima da anterior.',
+  'When the smallest piece is done, the stack unwinds back down to the start.':
+    'Quando a menor parte termina, a pilha se desfaz de volta até o começo.',
+  'Unwind the stack': 'Desfazer a pilha',
+  'Pointers, sorting and the stack turned raw memory into software. Next, machines began to talk to each other.':
+    'Ponteiros, ordenação e pilha transformaram memória bruta em software. Depois, as máquinas começaram a conversar entre si.',
   // ---------- 10-network ----------
   'The network': 'A rede',
   'At the Pentagon, Bob Taylor needed three terminals to use three computers.':
@@ -355,21 +382,42 @@ export default {
     'Link é um ponteiro para uma gaveta que pode estar em outro continente.',
   'By now it holds more text and photos than anyone could sort by hand.':
     'Hoje tem mais texto e foto ali do que alguém conseguiria organizar à mão.',
+  // ---------- 10b-algorithm ----------
+  'The algorithm': 'O algoritmo',
+  'An algorithm is always the same thing: an exact list of steps, from a clay tablet to a modern chip.':
+    'Um algoritmo é sempre a mesma coisa: uma lista exata de passos, de uma tábua de argila a um chip moderno.',
+  'What changes is the hardware underneath. Here are 24 numbers to double, and one core doing them one at a time.':
+    'O que muda é o hardware por baixo. Aqui são 24 números para dobrar, e um núcleo só faz um de cada vez.',
+  'Run on one core': 'Rodar em um núcleo',
+  'Step {0} of {1}. When hardware is scarce, every step has to be clever and frugal.':
+    'Passo {0} de {1}. Quando o hardware é escasso, cada passo precisa ser engenhoso e econômico.',
+  'As transistors shrank, chips stopped getting just faster and started doing thousands of steps at once.':
+    'Quando os transistores encolheram, os chips não ficaram só mais rápidos: passaram a fazer milhares de passos ao mesmo tempo.',
+  'Run in parallel': 'Rodar em paralelo',
+  'Same 24 steps, done in a single wave. Graphics chips turned brute arithmetic into something cheap.':
+    'Os mesmos 24 passos, feitos numa única onda. Chips gráficos transformaram aritmética bruta em algo barato.',
+  'Vacuum tubes': 'Válvulas',
+  'hand-wired formulas': 'fórmulas ligadas por cabos',
+  Microprocessor: 'Microprocessador',
+  'sorting, search and software': 'ordenação, busca e software',
+  'Parallel GPUs': 'GPUs paralelas',
+  'learning from millions of examples': 'aprender com milhões de exemplos',
+  'Every leap in hardware changed which algorithms were worth writing.':
+    'Cada salto de hardware mudou quais algoritmos valia a pena escrever.',
+  'Cheap memory and fast processors made structured algorithms rule the world.':
+    'Memória barata e processadores rápidos fizeram os algoritmos estruturados dominar o mundo.',
+  'And massive parallel hardware woke up an older idea: instead of writing every rule by hand, let the machine learn them.':
+    'E o hardware massivamente paralelo acordou uma ideia antiga: em vez de escrever cada regra na mão, deixar a máquina aprendê-las.',
   // ---------- 11-examples ----------
   'photo goes in': 'entra a foto',
   '“cat” comes out': 'sai “gato”',
   'In 2012, 60 million weights studied 1.2 million web photos and won a contest at naming them.':
     'Em 2012, 60 milhões de pesos estudaram 1,2 milhão de fotos da web e ganharam o concurso de dar nome a elas.',
   'The examples': 'Os exemplos',
-  'Ada said a machine does whatever we know how to order. So order it to find a face.':
-    'Ada disse que a máquina faz o que a gente sabe mandar. Então mande ela achar um rosto.',
-  'This is Turing. Get closer to see what the machine gets.':
-    'Este é Turing. Chegue mais perto para ver o que a máquina recebe.',
-  'Get closer': 'Chegar mais perto',
-  '0 is black, 255 is white. Nobody ever wrote a good rule to get a face out of this.':
-    '0 é preto, 255 é branco. Ninguém nunca escreveu uma regra boa para tirar um rosto daí.',
-  'Frank Rosenblatt gave up on rules. His perceptron guesses, and gets corrected.':
-    'Frank Rosenblatt desistiu das regras. O perceptron dele chuta e é corrigido.',
+  'A photo is just numbers from 0 to 255, and nobody ever wrote a good hand-coded rule to find a face in them.':
+    'Uma foto é só uma grade de números de 0 a 255, e ninguém nunca escreveu uma boa regra manual para achar um rosto ali.',
+  "To solve it, researchers returned to a 1958 idea: Frank Rosenblatt's perceptron, which guesses and gets corrected.":
+    'Para resolver isso, pesquisadores voltaram a uma ideia de 1958: o perceptron de Frank Rosenblatt, que chuta e é corrigido.',
   'The Navy expected it to be conscious one day, said The New York Times. It could tell left from right.':
     'A Marinha esperava que ele tivesse consciência, disse o New York Times. Ele separava esquerda de direita.',
   'Teach it to spot a {0}. Every square on the card has a weight, random at first.':
@@ -392,6 +440,7 @@ export default {
   'under 1%': 'menos de 1%',
   'end of sentence': 'fim da frase',
   'The next word': 'A próxima palavra',
+  '2017–today': '2017–hoje',
   today: 'hoje',
   'With text, you cover up the next word and guess it.':
     'Com texto, o exercício é tapar a próxima palavra e adivinhar.',
@@ -403,8 +452,8 @@ export default {
   'Pick a word': 'Escolha uma palavra',
   "Those are the chances our own model gives. It's tiny, with {0} weights.":
     'Essas são as chances que o nosso modelo dá. Ele é minúsculo, tem {0} pesos.',
-  'It weighs the words so far. The thicker the line, the more a word counts.':
-    'Ele pesa as palavras que já tem. Quanto mais grossa a linha, mais a palavra conta.',
+  'This is attention, the heart of the 2017 Transformer: it weighs the words so far, and the thicker the line, the more a word counts.':
+    'Isso é atenção, o coração do Transformer de 2017: ele pesa as palavras até aqui, e quanto mais grossa a linha, mais uma palavra conta.',
   'Now “{0}” counts most.': 'Agora “{0}” é a que mais conta.',
   'Then every word it knows gets a chance, and one is drawn.':
     'Depois cada palavra que ele conhece ganha uma chance, e uma é sorteada.',
@@ -417,11 +466,15 @@ export default {
   'Nobody left a label with the bone from Ishango. Your {0} gets one.':
     'Ninguém deixou etiqueta no osso de Ishango. O seu {0} vai ter uma.',
   '{0}, counted by you': '{0}, na sua conta',
-  'one notch on a bone': 'um risco no osso',
-  '{0} notches on a bone': '{0} riscos no osso',
-  '{0} on four bulbs': '{0} em quatro lâmpadas',
+  'one notch on a bone, and beads on an abacus': 'um risco no osso e contas no ábaco',
+  '{0} notches on a bone, and beads on an abacus': '{0} riscos no osso e contas no ábaco',
+  '{0} on four logic bulbs': '{0} em quatro lâmpadas lógicas',
   "{0} on Turing's tape, after adding 1": '{0} na fita de Turing, depois de somar 1',
-  '{0}, sent as {1}': '{0}, enviado como {1}',
-  'Explore the museum': 'Explorar o museu',
+  '{0}, scrambled by Enigma as {1}': '{0}, cifrado na Enigma como {1}',
+  '{0}, spelled out by pointers and sent over a network in packets':
+    '{0}, soletrado por ponteiros e enviado em pacotes pela rede',
+  'Six of these machines are running in the rooms outside. Step in and put your hands on them.':
+    'Seis destas máquinas estão funcionando nas salas lá fora. Entre e coloque a mão nelas.',
+  'Explore the six rooms': 'Explorar as seis salas',
   'Start over with another number': 'Recomeçar com outro número',
 };

@@ -47,7 +47,7 @@ function wheels(a, b) {
 
 export default {
   title: t`The next word`,
-  when: t`today`,
+  when: t`2017–today`,
   room: '#llm',
   async play() {
     let words = thing().start.split(' ');
@@ -115,7 +115,10 @@ export default {
         0.8,
       );
       note(step, 0.07);
-      if (!step) await tell(t`It weighs the words so far. The thicker the line, the more a word counts.`);
+      if (!step)
+        await tell(
+          t`This is attention, the heart of the 2017 Transformer: it weighs the words so far, and the thicker the line, the more a word counts.`,
+        );
       else {
         narrate(t`Now “${words[top]}” counts most.`);
         await sleep(step < 3 ? 1300 : 700);

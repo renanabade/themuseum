@@ -17,13 +17,13 @@ const sharp = Math.min(3, Math.ceil(devicePixelRatio || 1));
 function frame(colour) {
   const size = 200,
     inset = 14,
-    corner = 9,
+    corner = 10,
     side = size - 2 * (inset + corner),
     turn = (Math.PI / 2) * corner,
     [c, g] = canvas(size, sharp);
   g.fillStyle = g.shadowColor = colour;
-  for (let i = 0; i < 1250; i++) {
-    const across = drift() * (Math.random() < 0.15 ? 5 : 1.4),
+  for (let i = 0; i < 900; i++) {
+    const across = drift() * (Math.random() < 0.1 ? 2.1 : 0.65),
       d = Math.random() * (side + turn);
     // one side and the corner after it, then turned to the other three
     let x, y;
@@ -34,10 +34,10 @@ function frame(colour) {
       [x, y] = [inset + corner + side + Math.sin(angle) * r, inset + corner - Math.cos(angle) * r];
     }
     for (let k = i % 4; k > 0; k--) [x, y] = [size - y, x];
-    g.globalAlpha = 0.15 + Math.random() ** 2 * 0.85;
-    g.shadowBlur = (i % 3 ? 3 : 10) * sharp;
+    g.globalAlpha = 0.2 + Math.random() ** 2 * 0.72;
+    g.shadowBlur = (i % 4 ? 1.5 : 4.5) * sharp;
     g.beginPath();
-    g.arc(x, y, 0.35 + Math.random() ** 3 * 0.9, 0, 7);
+    g.arc(x, y, 0.3 + Math.random() ** 3 * 0.55, 0, 7);
     g.fill();
   }
   return `url(${c.toDataURL()})`;
@@ -46,19 +46,12 @@ function frame(colour) {
 function sky() {
   const size = 900,
     [c, g] = canvas(size, 1);
-  for (let i = 0; i < 330; i++) {
-    const near = Math.random() < 0.07,
-      r = near ? 1.5 + Math.random() * 2.5 : 0.3 + Math.random() * 0.7,
+  for (let i = 0; i < 160; i++) {
+    const r = 0.35 + Math.random() * 0.65,
       x = r + Math.random() * (size - 2 * r),
       y = r + Math.random() * (size - 2 * r);
-    g.globalAlpha = near ? 0.1 + Math.random() * 0.22 : 0.2 + Math.random() * 0.6;
-    g.fillStyle = Math.random() < 0.12 ? '#e8c890' : '#d5dcf2';
-    if (near) {
-      const blur = g.createRadialGradient(x, y, 0, x, y, r);
-      blur.addColorStop(0, g.fillStyle);
-      blur.addColorStop(1, 'transparent');
-      g.fillStyle = blur;
-    }
+    g.globalAlpha = 0.08 + Math.random() * 0.24;
+    g.fillStyle = Math.random() < 0.2 ? '#e5c896' : '#f3efe6';
     g.beginPath();
     g.arc(x, y, r, 0, 7);
     g.fill();
@@ -68,6 +61,6 @@ function sky() {
 
 const root = document.documentElement.style;
 root.setProperty('--slice', 28 * sharp);
-root.setProperty('--frame', frame('#e3e6f0'));
-root.setProperty('--frame-hot', frame('#ff5436'));
+root.setProperty('--frame', frame('#f3efe6'));
+root.setProperty('--frame-hot', frame('#eb5234'));
 root.setProperty('--sky', sky());

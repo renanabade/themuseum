@@ -47,12 +47,12 @@ export function measure() {
     view.cy = H * (short ? 0.33 : 0.37);
     text = H * (short ? 0.57 : 0.64);
   } else {
-    const words = Math.min(250, Math.max(172, H * 0.25)),
+    const words = Math.min(265, Math.max(185, H * 0.27)),
       free = H - top - foot;
     view.scale = Math.min((W * 0.94) / 800, (free - words) / 500);
     view.cy = top + (free - words) / 2;
-    // on a tall screen the two stay together, and the empty space goes around them
-    text = view.cy + 250 * view.scale + 10;
+    // generous breathing room between the stage artwork/photo and the narration below
+    text = view.cy + 250 * view.scale + 26;
   }
   root.style.setProperty('--text', text + 'px');
   stage.style.left = view.cx + 'px';

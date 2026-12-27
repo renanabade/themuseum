@@ -301,7 +301,7 @@ view.onFrame = () => {
     e._y = p.y + (e._dx * n + e._dy * c) * p.s;
     e.style.left = e._x * view.scale + 'px';
     e.style.top = e._y * view.scale + 'px';
-    if (e._a !== p.a) e.style.opacity = e._a = p.a;
+    if (!e._solid && e._a !== p.a) e.style.opacity = e._a = p.a;
   }
 };
 export const clear = () => {

@@ -5,7 +5,7 @@ import { dotted } from '../pieces.js';
 import { frame } from '../frames.js';
 import { note } from '../sound.js';
 import { buttons, say, sleep, breath, clear } from '../script.js';
-import { S, V, amount, binary, message, secret, thing } from '../choices.js';
+import { S, V, amount, binary, message, secret, word } from '../choices.js';
 import { t } from '../../i18n/index.js';
 import { upright } from './common.js';
 import { notches } from './extra-pieces.js';
@@ -28,23 +28,29 @@ export default {
     await breath();
     const lines = [
       t`${amount()}, counted by you`,
-      n == 1 ? t`one notch on a bone` : t`${n} notches on a bone`,
-      t`${binary()} on four bulbs`,
+      n == 1
+        ? t`one notch on a bone, and beads on an abacus`
+        : t`${n} notches on a bone, and beads on an abacus`,
+      t`${binary()} on four logic bulbs`,
       t`${(n + 1).toString(2)} on Turing's tape, after adding 1`,
-      t`${message()}, sent as ${secret()}`,
+      t`${message()}, scrambled by Enigma as ${secret()}`,
+      t`${word()}, spelled out by pointers and sent over a network in packets`,
     ];
     if (S.sentence) lines.push(`“${S.sentence}”`);
     line.classList.remove('leaving');
     line.innerHTML = `<ul id="show-label">${lines
-      .map((x, i) => `<li style="animation-delay:${i * 450}ms">${escapeHtml(x)}</li>`)
+      .map((x, i) => `<li style="animation-delay:${i * 420}ms">${escapeHtml(x)}</li>`)
       .join('')}</ul>`;
     frame(line.firstChild, { most: 900 });
-    await sleep((calm ? 0 : lines.length * 450) + 4600);
-    await say(thing().ending, true);
+    await sleep((calm ? 0 : lines.length * 420) + 4600);
+    await say(
+      t`Six of these machines are running in the rooms outside. Step in and put your hands on them.`,
+      true,
+    );
     // at the end the choice is always the visitor's: the automatic visit doesn't leave by itself
     V.auto = false;
     return buttons([
-      [t`Explore the museum`, 'museum', 'main'],
+      [t`Explore the six rooms`, 'museum', 'main'],
       [t`Start over with another number`, 'again'],
     ]);
   },

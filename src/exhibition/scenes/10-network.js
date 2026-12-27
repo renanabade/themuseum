@@ -12,7 +12,7 @@ const PIECES = 3;
 
 export default {
   title: t`The network`,
-  when: '1969',
+  when: '1969–1989',
   room: '#memory',
   async play() {
     await photo(

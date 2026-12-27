@@ -17,10 +17,13 @@ card.insertAdjacentHTML(
   `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="edge" d="M250 8H${W - 8}V${H - 8}H8V433Z"/>${ROWS.slice(
     2,
   )
-    .map((n, i) => `<text class="digits" y="${Y(i + 2) + 38}" x="${COLUMNS}">${String(n).repeat(80)}</text>`)
-    .join('')}<path class="holes"/><text class="typed" y="130" x="${COLUMNS}"></text></svg>`,
+    .map((n, i) => `<text class="digits" y="${Y(i + 2) + 34}" x="${COLUMNS}">${String(n).repeat(80)}</text>`)
+    .join(
+      '',
+    )}<path class="holes-glow"/><path class="holes"/><text class="typed" y="142" x="${COLUMNS}"></text></svg>`,
 );
-const glow = $('.holes', card),
+const glow = $('.holes-glow', card),
+  apertures = $('.holes', card),
   typed = $('.typed', card);
 // Operators used to punch “banner” cards, with the holes drawing big letters.
 const name = dotsOf(t`THE MUSEUM`),
@@ -65,15 +68,23 @@ let w = 0,
   on = false,
   last = 0;
 function put(holes) {
-  const each = Math.min(60, Math.floor(POINTS / Math.max(1, holes.length)));
+  const each = Math.min(48, Math.floor(POINTS / Math.max(1, holes.length)));
   points.forEach((p, i) => {
     const hole = i < holes.length * each && holes[i % holes.length];
     p.free = !hole; // the ones left over float around as stars
     p.to = hole
-      ? [X(hole[0]) + (Math.random() - 0.5) * 64, Y(hole[1]) + (Math.random() - 0.5) * 136]
+      ? [X(hole[0]) + (Math.random() - 0.5) * 44, Y(hole[1]) + (Math.random() - 0.5) * 102]
       : p.home;
   });
-  glow.setAttribute('d', holes.map(([c, r]) => `M${X(c) - 30} ${Y(r) - 65}h60v130h-60z`).join(''));
+  const path = holes
+    .map(([c, r]) => {
+      const x = X(c) - 25,
+        y = Y(r) - 56;
+      return `M${x + 8} ${y}h34a8 8 0 0 1 8 8v96a8 8 0 0 1-8 8h-34a8 8 0 0 1-8-8v-96a8 8 0 0 1 8-8z`;
+    })
+    .join('');
+  glow.setAttribute('d', path);
+  apertures.setAttribute('d', path);
   if (calm) paint(1e4, 0);
 }
 function sizeSky() {
@@ -87,13 +98,13 @@ function sizeSky() {
 function paint(seconds, now) {
   const k = (w * dpr) / W;
   g.clearRect(0, 0, sky.width, sky.height);
-  g.fillStyle = '#e8ebf5';
+  g.fillStyle = '#f3efe6';
   for (const p of points) {
     const ease = 1 - Math.exp(-p.pace * seconds);
     p.at[0] += (p.to[0] - p.at[0]) * ease;
     p.at[1] += (p.to[1] - p.at[1]) * ease;
-    const r = p.size * dpr * (p.free ? 0.6 : 1.25);
-    g.globalAlpha = (p.free ? 0.28 : 0.8) + 0.2 * Math.sin(now / 600 + p.home[0]);
+    const r = p.size * dpr * (p.free ? 0.5 : 0.95);
+    g.globalAlpha = (p.free ? 0.16 : 0.55) + 0.15 * Math.sin(now / 700 + p.home[0]);
     g.fillRect(p.at[0] * k - r, p.at[1] * k - r, 2 * r, 2 * r);
   }
 }
@@ -114,7 +125,8 @@ new IntersectionObserver(([e]) => {
 }).observe(sky);
 
 // ---------- the doors: each one carries its name, punched in card code ----------
-for (const a of $$('#doors a')) a.insertAdjacentHTML('beforeend', strip($('.sr', a).textContent, 20));
+for (const a of $$('#doors a'))
+  a.insertAdjacentHTML('beforeend', strip(($('.sr', a) ?? $('h3', a)).textContent, 20));
 
 // ---------- the timeline ----------
 const EVENTS = [

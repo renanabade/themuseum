@@ -1,8 +1,7 @@
-import { setPieces, move, gust } from '../particles.js';
+import { setPieces, move } from '../particles.js';
 import { ball, box } from '../pieces.js';
 import { note } from '../sound.js';
-import { magnifier, portrait } from '../volume.js';
-import { say, sleep, until, breath, clear, narrate, put, tag, run } from '../script.js';
+import { say, sleep, breath, clear, narrate, tag, run } from '../script.js';
 import { S } from '../choices.js';
 import { t } from '../../i18n/index.js';
 import { label, photo, upright } from './common.js';
@@ -51,26 +50,15 @@ async function layers() {
 
 export default {
   title: t`The examples`,
-  when: '1958',
+  when: '1958–2012',
   room: '#llm',
   async play() {
     clear();
-    const ada = await until((ok) => portrait('portrait', 'ada', 400, { y: 25 }).then(ok));
-    setPieces(ada ? [ada] : []);
-    note(0, 0.05);
-    await say(t`Ada said a machine does whatever we know how to order. So order it to find a face.`);
-    setPieces([]);
-    gust(12);
-    // Turing's photo, closer and closer, down to the numbers the computer stores
-    const zoom = await until((ok) => magnifier('turing', [22, 326, 156], [0.43, 0.4]).then(ok));
-    put(zoom, 0, -20);
-    await say(t`This is Turing. Get closer to see what the machine gets.`, true);
-    await run(t`Get closer`, 4600, zoom.step);
-    await say(t`0 is black, 255 is white. Nobody ever wrote a good rule to get a face out of this.`);
     await photo(
       '1958',
       'perceptron',
-      t`Frank Rosenblatt gave up on rules. His perceptron guesses, and gets corrected.`,
+      t`A photo is just numbers from 0 to 255, and nobody ever wrote a good hand-coded rule to find a face in them.`,
+      t`To solve it, researchers returned to a 1958 idea: Frank Rosenblatt's perceptron, which guesses and gets corrected.`,
       t`The Navy expected it to be conscious one day, said The New York Times. It could tell left from right.`,
     );
 
@@ -80,7 +68,8 @@ export default {
       tall = upright(),
       gapX = tall ? 116 : 88,
       gapY = tall ? 104 : 84,
-      X = (i) => ((i % 3) - 1) * gapX - 185,
+      X = (i) => ((i % 3) - 1) * gapX,
+      LEFT = -185,
       Y = (i) => (((i / 3) | 0) - 2) * gapY - 10,
       RIGHT = 205;
     setPieces(
@@ -88,7 +77,11 @@ export default {
         box('w' + i, X(i), Y(i), gapX - 14, gapY - 14, 5, { a: 0.35 }),
       ),
     );
-    const weights = steps[0].before.map((v, i) => label(X(i), Y(i), v, 40, { min: 17 }));
+    const weights = steps[0].before.map((v, i) => {
+      const e = label(0, 0, v, 40, { min: 17, on: 'w' + i });
+      e._solid = true; // the number stays readable on a square that is off
+      return e;
+    });
     const card = (s, on) => {
       for (let i = 0; i < SQUARES; i++) {
         const lit = DIGITS[s.digit][i];
@@ -98,10 +91,18 @@ export default {
     card({ digit: n }, true);
     note(2, 0.06);
     await say(t`Teach it to spot a ${n}. Every square on the card has a weight, random at first.`);
-    tag(RIGHT, -120, t`sum of the lit squares`, 'small');
+    // the card starts in the middle and makes room for the sum
+    await breath();
+    for (let i = 0; i < SQUARES; i++) move('w' + i, { x: X(i) + LEFT }, 900);
+    await sleep(700);
+    const what = tag(RIGHT, tall ? -155 : -120, t`sum of the lit squares`, 'small');
     const sum = label(RIGHT, -60, steps[0].sum, 70, { min: 28 }),
       verdict = label(RIGHT, 30, '', 40, { min: 17 }),
       tally = tag(RIGHT, 120, '', 'small');
+    // on a narrow screen the two notes break into lines instead of running over the card
+    if (tall)
+      for (const e of [what, tally])
+        e.style.cssText += 'white-space:normal;width:8.5rem;text-align:center;line-height:1.3';
     await say(t`It adds the weights under the lit squares. Above zero, it says “${n}”.`, true);
     // slow for the first cards, then fast: each step has its own share of the time
     const pace = steps.map((s, i) => (i < 4 ? 14 : s.wrong ? 3 : 1)),

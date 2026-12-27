@@ -185,7 +185,7 @@ export function createCast(N, calm = false) {
             p.mine.push(i);
             A[i * 4] = q.x - m.width / 2;
             A[i * 4 + 1] = m.points ? q.y : m.height / 2 - q.y;
-            A[i * 4 + 2] = q.z ?? (Math.random() + Math.random() - 1) * 14;
+            A[i * 4 + 2] = q.z ?? (Math.random() + Math.random() - 1) * 7;
             A[i * 4 + 3] = p.slot + 1 + (q.tone - 1) * 0.5;
           }
         for (const [p] of fresh) p.pairs = p.links ? weave(A, p.mine, p.links, N / 5) : null;
@@ -260,7 +260,7 @@ export function createCast(N, calm = false) {
       for (const p of pieces.values()) {
         const v = p.slot * 4;
         T.set([p.x, -p.y, -p.r, p.s], v);
-        const radius = Math.min(7, p.step * scale * Math.min(p.s, 1.6) * 1.75 + 0.5);
+        const radius = Math.min(5.8, p.step * scale * Math.min(p.s, 1.6) * 1.55 + 0.45);
         T.set([p.q, p.a, Math.max(0.9, radius), now - p.born], v + MAX * 4);
         T.set([p.z, p.ry, p.depth, 0], v + MAX * 8);
       }

@@ -45,7 +45,7 @@ export default {
     await photo(
       '1936',
       'turing',
-      t`In 1936 a “computer” was a person, paid to do sums with pencil and paper.`,
+      t`A year before those relays, a “computer” was still a person, paid to do sums with pencil and paper.`,
       t`Alan Turing, 23, stripped the job down to a paper tape and a list of rules.`,
     );
     const read = (s, i) => (s.t[i] ?? '_').replace('_', '');

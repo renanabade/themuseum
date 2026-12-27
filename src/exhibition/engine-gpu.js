@@ -22,7 +22,23 @@ const [CREAM, YELLOW, SALMON, BLUE, GREEN, MANILA] = [
   [0.009, 0.02, 0.012],
   [0.026, 0.017, 0.008],
 ];
-const TINTS = [CREAM, YELLOW, MANILA, SALMON, GREEN, SALMON, BLUE, CREAM, GREEN, BLUE, MANILA, YELLOW, CREAM];
+const TINTS = [
+  CREAM,
+  YELLOW,
+  MANILA,
+  SALMON,
+  GREEN,
+  SALMON,
+  BLUE,
+  CREAM,
+  GREEN,
+  MANILA,
+  BLUE,
+  GREEN,
+  MANILA,
+  YELLOW,
+  CREAM,
+];
 const VOID = [0.007, 0.007, 0.01];
 
 export function create(canvas, view, root) {
@@ -103,7 +119,7 @@ export function create(canvas, view, root) {
       tPos: { value: null },
       tVel: { value: null },
       uDpr: { value: 1 },
-      uDust: { value: phone ? 0.06 : 0.05 },
+      uDust: { value: phone ? 0.055 : 0.048 },
     },
     blending: THREE.CustomBlending,
     blendSrc: THREE.OneFactor,
@@ -172,7 +188,16 @@ export function create(canvas, view, root) {
   scene.add(backdrop, web, cloud);
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.13, 0.5, 0.42)); // strength, radius, threshold
+  const bloom = new UnrealBloomPass(
+    new THREE.Vector2(Math.max(256, innerWidth * 0.5), Math.max(256, innerHeight * 0.5)),
+    0.24,
+    0,
+    0.48,
+  ); // strength, radius, threshold
+  // the glow stays close to what shines. The two widest blurs lit half the screen, like the
+  // backlight of a cheap monitor
+  bloom.compositeMaterial.uniforms.bloomFactors.value = [1, 0.75, 0.4, 0.08, 0];
+  composer.addPass(bloom);
   const develop = new ShaderPass(glsl.developing);
   composer.addPass(develop);
 
@@ -299,11 +324,12 @@ export function create(canvas, view, root) {
   function measure() {
     const { W, H, scale } = view;
     if (!W || !H) return;
-    const dpr = Math.min(devicePixelRatio || 1, [1.75, 1.25, 1, 0.8][level]);
+    const dpr = Math.min(devicePixelRatio || 1, [2, 1.5, 1, 0.8][level]);
     renderer.setPixelRatio(dpr);
     renderer.setSize(W, H, false);
     composer.setPixelRatio(dpr);
     composer.setSize(W, H);
+    bloom.resolution.set(Math.max(256, W * dpr * 0.5), Math.max(256, H * dpr * 0.5));
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
     U.uD.value = H / 2 / Math.tan((FOV * Math.PI) / 360);

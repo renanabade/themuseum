@@ -207,11 +207,11 @@ async function play(i) {
 const nameInLight = () =>
   t`THE MUSEUM`.split(' ').flatMap((word, row, all) => {
     const { dots, width } = dotsOf(word),
-      w = 21,
-      h = 31;
+      w = 20,
+      h = 24;
     return dots.map(([c, r]) => [
       (c - (width - 1) / 2) * w,
-      (r - 3) * h + (row - (all.length - 1) / 2) * 262,
+      (r - 3) * h + (row - (all.length - 1) / 2) * 212,
     ]);
   });
 // the entrance: a warning about the sound, then the choice of visit
@@ -231,7 +231,11 @@ async function entrance() {
         b: [400, 250],
         d(c) {
           c.fillStyle = '#fff';
-          for (const [x, y] of holes) c.fillRect(x - 6.5, y - 12, 13, 24);
+          for (const [x, y] of holes) {
+            c.beginPath();
+            c.roundRect(x - 5.5, y - 8.5, 11, 17, 2.5);
+            c.fill();
+          }
         },
       },
     ],

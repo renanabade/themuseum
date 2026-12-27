@@ -27,7 +27,7 @@ const views = $$('main > section'),
   links = $$('#bar-nav a'),
   turn = $('#turn'),
   siteTitle = t`The Museum of Computing`;
-const nameOf = (room) => $('h2 .sr', room).textContent;
+const nameOf = (room) => ($('h2 .sr', room) ?? $('h2', room)).textContent;
 
 export function go(hash = location.hash) {
   const target = document.getElementById(hash.slice(1)) ?? $('#hall'),

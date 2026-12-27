@@ -108,10 +108,10 @@ void main() {
   gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
   float r = length(p.xy * k - uMouse.xy), R = uMouse.z;
   float band = smoothstep(R - 80.0, R, r) - smoothstep(R, R + 55.0, r);
-  float close = smoothstep(120.0, 480.0, p.z) * (1.0 - pres);
-  float dust = (1.7 + S.y * S.y * 3.4) * k * (1.0 + close * 2.6 + band * 0.9);
-  // the halo needs room around the core
-  float side = mix(dust, F.z * (0.75 + S.y * 0.6), pres) * 1.7;
+  float close = smoothstep(140.0, 440.0, p.z) * (1.0 - pres);
+  float dust = (1.35 + S.y * S.y * 2.5) * k * (1.0 + close * 1.15 + band * 0.7);
+  // the halo needs room around the core so sculptures radiate light
+  float side = mix(dust, F.z * (0.85 + S.y * 0.5), pres) * 1.6;
   // the speed seen on screen stretches the particle into a capsule
   vec2 vt = k * (V.xy + p.xy * V.z / max(uD - p.z, 40.0));
   float speed = length(vt);
@@ -120,18 +120,19 @@ void main() {
   vSide = side;
   float visible = max(pres, step(S.w, uDust));
   gl_PointSize = visible < 0.02 ? 0.0 : (side + vStretch) * uDpr;
-  float twinkle = 0.72 + 0.28 * sin(uT * (0.7 + S.x * 2.2) + S.z * 40.0);
-  vec3 dusty = mix(vec3(0.4, 0.43, 0.52), vec3(0.75, 0.58, 0.36), step(0.82, S.x));
-  vec3 pale = mix(vec3(0.6, 0.64, 0.8), vec3(0.95, 0.88, 0.76), S.z);
-  vec3 heat = mix(vec3(2.0, 0.13, 0.03), vec3(2.9, 0.36, 0.08), S.z * S.z);
-  vColor = mix(dusty * (1.0 + band * 0.8), mix(pale, heat, V.w), pres);
-  // a few shine a lot and most stay quiet: that gives the shape its grain
-  vColor *= mix(1.0, 0.35 + 1.9 * S.w * S.w * S.w, pres);
+  float twinkle = 0.76 + 0.24 * sin(uT * (0.7 + S.x * 2.2) + S.z * 40.0);
+  vec3 dusty = mix(vec3(0.45, 0.48, 0.58), vec3(0.8, 0.62, 0.38), step(0.82, S.x));
+  vec3 pale = mix(vec3(0.76, 0.8, 0.9), vec3(1.0, 0.95, 0.85), S.z);
+  vec3 heat = mix(vec3(2.0, 0.16, 0.04), vec3(2.8, 0.38, 0.1), S.z * S.z);
+  vColor = mix(dusty * (1.0 + band * 0.7), mix(pale, heat, V.w), pres);
+  // organic shimmer across particles gives sculptural grain and life
+  vColor *= mix(1.0, 0.52 + 1.15 * S.w * S.w, pres);
   // the far side of a piece with volume is dimmer
   float thick = A.w > 0.5 ? piece(A.w, 2.0).z * uScale : 0.0;
-  if (thick > 0.0) vColor *= mix(1.0, mix(0.12, 1.25, smoothstep(-thick, thick, p.z)), pres);
+  if (thick > 0.0) vColor *= mix(1.0, mix(0.14, 1.25, smoothstep(-thick, thick, p.z)), pres);
   float far = smoothstep(ZF, ZF * 0.55, p.z);
-  vAlpha = visible * twinkle * mix(0.62 * far * (1.0 - close * 0.8), 0.8 * F.y, pres) * side / (side + vStretch * 0.55);
+  float nearFade = 1.0 - smoothstep(220.0, 460.0, p.z) * 0.82;
+  vAlpha = visible * twinkle * mix(0.62 * far * nearFade, 0.92 * F.y, pres) * side / (side + vStretch * 0.55);
 }`;
 
 export const fragment = /* glsl */ `
@@ -144,10 +145,10 @@ void main() {
   p.x -= clamp(p.x, -vStretch * 0.5, vStretch * 0.5);
   float r = 2.0 * length(p) / vSide;
   if (r > 1.0) discard;
-  // an almost white core and a coloured halo: that's how the eye reads a point of light
-  float core = exp(-r * r * 9.0), halo = 0.3 * exp(-r * 3.2) * (1.0 - r);
-  vec3 color = mix(vColor, vec3(dot(vColor, vec3(0.4, 0.4, 0.2))), core * 0.28);
-  gl_FragColor = vec4(color * (core + halo) * 1.15 * vAlpha, 1.0);
+  // bright optical core with soft atmospheric airglow
+  float core = exp(-r * r * 10.5), halo = 0.28 * exp(-r * 3.4) * (1.0 - r);
+  vec3 color = mix(vColor, vec3(dot(vColor, vec3(0.38, 0.42, 0.2))), core * 0.25);
+  gl_FragColor = vec4(color * (core + halo) * 1.25 * vAlpha, 1.0);
 }`;
 
 export const backdropV = /* glsl */ `
@@ -167,9 +168,12 @@ void main() {
   float t = uT * 0.025;
   float w = cloud(p + vec2(t, -t * 0.6));
   float a = cloud(p * 1.1 + w * 1.6 + vec2(-t, t)), b = cloud(p * 0.9 - w * 1.4 + vec2(4.0 + t, 2.0));
-  vec3 c = vec3(0.0026, 0.0026, 0.0036) + uColorA * smoothstep(0.3, 0.85, a) + uColorB * smoothstep(0.42, 0.9, b);
+  // black is really black: the colour only shows in a few wisps, never as a veil over everything
+  float wisp = smoothstep(0.42, 0.88, a), other = smoothstep(0.5, 0.92, b);
+  vec3 c = uColorA * wisp * wisp * 0.9 + uColorB * other * other * 0.8;
   c *= 1.0 - 0.55 * smoothstep(0.35, 0.95, length(vUv - vec2(0.5, 0.58)));
-  gl_FragColor = vec4(c + (h(gl_FragCoord.xy + fract(uT)) - 0.5) * 0.0016, 1.0);
+  // the grain follows the light, so it hides the bands in the wisps and leaves the black alone
+  gl_FragColor = vec4(c * (0.88 + 0.24 * h(gl_FragCoord.xy + fract(uT))), 1.0);
 }`;
 
 // ---------- threads ----------
@@ -232,6 +236,9 @@ void main() {
     c *= mix(1.0, 1.5, uTravel) / sum;
     c += vec3(0.17, 0.17, 0.2) * exp(-r * r * 26.0) * uTravel * 0.5;
   } else c = texture2D(tDiffuse, vUv).rgb;
+  // a toe: what is almost black goes to black, like a pixel that is off
+  float lit = dot(c, vec3(0.21, 0.72, 0.07));
+  c *= lit / (lit + 0.0022);
   c = 1.0 - exp(-c * 1.05);
   c = max(mix(vec3(dot(c, vec3(0.21, 0.72, 0.07))), c, 1.22), 0.0);
   c = mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));

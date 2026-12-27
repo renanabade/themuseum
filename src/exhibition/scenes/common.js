@@ -35,7 +35,7 @@ export async function photo(year, name, ...lines) {
   const narrow = view.W < 600,
     short = narrow && view.H < 720,
     top = short ? -290 : -330,
-    pitch = Math.min(narrow ? 19 : 14, 760 / (String(year).length * 6));
+    pitch = Math.min(narrow ? 19 : 11, 760 / (String(year).length * 6));
   // whoever has a portrait gets the first line made of light; then comes the real photo
   if (hasPortrait(name)) {
     const r = await until((ok) => portrait('portrait', name, narrow ? 440 : 400, { y: 25 }).then(ok));
@@ -47,14 +47,14 @@ export async function photo(year, name, ...lines) {
       gust(7);
     }
   }
-  setPieces([dotted('year', year, 0, narrow ? top : -200, pitch)]);
+  setPieces([dotted('year', year, 0, narrow ? top : -185, pitch)]);
   const [title] = PHOTOS[name],
     f = document.createElement('figure');
   f.className = 'photo';
-  f.style.setProperty('--h', (short ? 165 : narrow ? 210 : 350 * view.scale) + 'px');
-  f.style.setProperty('--l', (narrow ? view.W * 0.88 : 780 * view.scale) + 'px');
+  f.style.setProperty('--h', (short ? 155 : narrow ? 200 : 255 * view.scale) + 'px');
+  f.style.setProperty('--l', (narrow ? view.W * 0.88 : 740 * view.scale) + 'px');
   f.innerHTML = `<img src="./photos/${name}.webp" alt="${title}"><figcaption>${title}<br>${creditOf(name)}</figcaption>`;
-  put(f, 0, short ? 60 : narrow ? 20 : 45);
+  put(f, 0, short ? 50 : narrow ? 15 : 42);
   note(0, 0.05);
   // the eye finds the photo first; only then comes the text
   await sleep(800);

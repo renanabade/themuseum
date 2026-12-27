@@ -268,7 +268,7 @@ async function chain() {
 
 export default {
   title: t`The kitchen table`,
-  when: '1937',
+  when: '1854–1937',
   room: '#gates',
   async play() {
     await relay();

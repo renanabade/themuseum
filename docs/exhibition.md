@@ -4,31 +4,33 @@
 
 A bone from the Congo kept a count for 20,000 years and lost what was being counted. The visitor picks a number and a thing (7 fish), and every machine in the exhibition does the same small job with them, usually adding one. What changes is the chore the machine takes over from a tired person: remembering the count, remembering the carry, following the steps, trying every key, keeping the list of steps, finding things again, sorting examples nobody could write rules for. Each fix creates the next problem. At the end the visitor's number gets the one thing the bone never had, a label saying what it was.
 
-13 chapters, about 12 minutes at 1× (measured in automatic mode: 12.1 to 12.5 in English, 12.5 to 12.8 in Portuguese). The visitor works the machines or just watches, and can switch at any time.
+15 chapters. The times are for the automatic visit at 1×; the ones marked ~ are still to be measured. The visitor works the machines or just watches, and can switch at any time.
 
-| Chapter              | Problem it starts from                           | What gets invented                           | Problem it leaves                                 | What the visitor does                         | Concept                                | Time |
-| -------------------- | ------------------------------------------------ | -------------------------------------------- | ------------------------------------------------- | --------------------------------------------- | -------------------------------------- | ---- |
-| 1. The bone          | remembering how many                             | one notch per thing                          | the count survives, the subject doesn't           | pick a number and what it counts              | a mark stands for a thing              | 0:33 |
-| 2. The abacus        | a hundred notches must be recounted              | a bead's place sets its value                | you have to remember to carry                     | fill the rod and make it overflow             | place value, carry                     | 0:36 |
-| 3. The wheel         | Pascal's father adds all night                   | a falling arm that carries by itself         | someone still decides the next step               | add ten, tooth by tooth                       | a mechanism that remembers             | 0:39 |
-| 4. The cards         | who gives the steps?                             | Jacquard's cards, Babbage's plan, Ada's note | thousands of ten-position wheels, unbuilt         | punch the cards and weave                     | a program is separate from the machine | 0:45 |
-| 5. The kitchen table | ten positions are hard to make                   | on and off: binary, AND, OR, XOR, an adder   | the wiring can only add                           | light the number, close switches, add 1 and 1 | binary, gates, 1 + 1 = 10              | 1:26 |
-| 6. The tape          | one machine per job                              | Turing's machine that follows any list       | it's only on paper                                | run one list, then another                    | algorithm, universal machine           | 1:00 |
-| 7. Enigma            | orders sent by radio                             | Enigma, then the Bombe                       | a fast machine that does one job                  | turn a wheel, press a key, search             | encryption, brute force with a hint    | 1:31 |
-| 8. The cables        | any job, after days of moving cables             | the steps go into memory (Manchester, 1948)  | you need to know which box                        | guess what ADD 6 adds, edit a step            | stored program, address                | 1:13 |
-| 9. The pointer       | tubes burn out, then there are billions of boxes | the transistor, addresses kept in boxes      | it only works inside one machine                  | follow the arrows from box to box             | letters as numbers, pointer            | 0:53 |
-| 10. The network      | three terminals for three computers              | packets, then links                          | more text and photos than anyone can sort         | send, break a machine                         | packets, a link is a pointer           | 1:07 |
-| 11. The examples     | no rule finds a face                             | weights corrected by mistakes                | words?                                            | zoom into a photo, show digits                | learning from examples                 | 1:15 |
-| 12. The next word    | the same trick with text                         | attention and a chance for each word         | it gets sums wrong that Pascal's wheels got right | guess the covered word                        | language model                         | 1:00 |
-| 13. The label        | the bone never had one                           | the visitor's label                          |                                                   | leave for the rooms or start again            | every form the number took             | 0:15 |
+| Chapter              | Problem it starts from                           | What gets invented                              | Problem it leaves                                 | What the visitor does                            | Concept                                | Time  |
+| -------------------- | ------------------------------------------------ | ----------------------------------------------- | ------------------------------------------------- | ------------------------------------------------ | -------------------------------------- | ----- |
+| 1. The bone          | remembering how many                             | one notch per thing                             | the count survives, the subject doesn't           | pick a number and what it counts                 | a mark stands for a thing              | 0:33  |
+| 2. The abacus        | a hundred notches must be recounted              | a bead's place sets its value                   | you have to remember to carry                     | fill the rod and make it overflow                | place value, carry                     | 0:36  |
+| 3. The wheel         | Pascal's father adds all night                   | a falling arm that carries by itself            | someone still decides the next step               | add ten, tooth by tooth                          | a mechanism that remembers             | 0:39  |
+| 4. The cards         | who gives the steps?                             | Jacquard's cards, Babbage's plan, Ada's note    | thousands of ten-position wheels, unbuilt         | punch the cards and weave                        | a program is separate from the machine | 0:45  |
+| 5. The kitchen table | ten positions are hard to make                   | on and off: binary, AND, OR, XOR, an adder      | the wiring can only add                           | light the number, close switches, add 1 and 1    | binary, gates, 1 + 1 = 10              | 1:26  |
+| 6. The tape          | one machine per job                              | Turing's machine that follows any list          | it's only on paper                                | run one list, then another                       | algorithm, universal machine           | 1:00  |
+| 7. Enigma            | orders sent by radio                             | Enigma, then the Bombe                          | a fast machine that does one job                  | turn a wheel, press a key, search                | encryption, brute force with a hint    | 1:31  |
+| 8. The cables        | any job, after days of moving cables             | the steps go into memory (Manchester, 1948)     | you need to know which box                        | guess what ADD 6 adds, edit a step               | stored program, address                | 1:13  |
+| 9. The pointer       | tubes burn out, then there are billions of boxes | the transistor, addresses kept in boxes         | it only works inside one machine                  | follow the arrows from box to box                | letters as numbers, pointer            | 0:53  |
+| 10. Order and stack  | searching without order is slow                  | quicksort, and a stack for the halves that wait | machines still work alone                         | tap the pivot, sort the halves, unwind the stack | divide and conquer, recursion          | ~1:00 |
+| 11. The network      | three terminals for three computers              | packets, then links                             | more text and photos than anyone can sort         | send, break a machine                            | packets, a link is a pointer           | 1:07  |
+| 12. The algorithm    | the same steps, on faster and faster hardware    | many cores doing one step at the same time      | nobody can write the rule for a face              | double 24 numbers on one core, then in parallel  | serial and parallel                    | ~1:00 |
+| 13. The examples     | no rule finds a face                             | weights corrected by mistakes                   | words?                                            | show digits                                      | learning from examples                 | ~1:00 |
+| 14. The next word    | the same trick with text                         | attention and a chance for each word            | it gets sums wrong that Pascal's wheels got right | guess the covered word                           | language model                         | 1:00  |
+| 15. The label        | the bone never had one                           | the visitor's label                             |                                                   | leave for the rooms or start again               | every form the number took             | 0:15  |
 
 ### Planted early, used later
 
 - The carry: abacus, falling arm, AND gate, Turing's list.
-- “Whatever we know how to order it to perform” (chapter 4) is the limit that chapter 11 runs into.
+- “Whatever we know how to order it to perform” (chapter 4) is the limit that chapter 13 runs into.
 - “Someone still had to stand there deciding what to do next” (3) is solved by the cards (4), the tape (6) and memory (8).
 - The address (8) becomes the pointer (9) and then the link (10).
-- Pascal's wheels come back in chapter 12, doing the sum a language model gets wrong.
+- Pascal's wheels come back in chapter 14, doing the sum a language model gets wrong.
 
 ## How to write a line
 
@@ -72,9 +74,11 @@ A bone from the Congo kept a count for 20,000 years and lost what was being coun
 7. Enigma: [cryptanalysis and cribs](https://en.wikipedia.org/wiki/Cryptanalysis_of_the_Enigma), [the Bombe](https://en.wikipedia.org/wiki/Bombe), [17,576 positions](https://mathworld.wolfram.com/EnigmaMachine.html), [the Polish work](https://www.gchq.gov.uk/information/the-pyry-forest-meeting), [the Bombes and the Wrens](https://www.bcs.org/articles-opinion-and-research/3-bletchley-park-and-the-outstations/)
 8. The cables: [the ENIAC programmers](https://spectrum.ieee.org/untold-history-of-ai-invisible-woman-programmed-americas-first-electronic-computer), [the dinner](https://penntoday.upenn.edu/news/eniacs-anniversary-nod-its-female-computers), [days to set up](https://www.computerhistory.org/revolution/birth-of-the-computer/4/78), [Manchester, 1948](https://www.manchester.ac.uk/about/news/how-a-70-year-old-baby-changed-the-face-of-modern-computing/)
 9. The pointer: [ENIAC's tubes](https://en.wikipedia.org/wiki/ENIAC), [the first transistor](https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/), [transistor counts](https://en.wikipedia.org/wiki/Transistor_count)
-10. The network: [LOGIN and LO](https://www.npr.org/2009/10/29/114280698/lo-and-behold-a-communication-revolution), [ARPANET](https://en.wikipedia.org/wiki/ARPANET), [the 1989 proposal](https://www.w3.org/History/1989/proposal.html), [“Vague but exciting”](https://info.cern.ch/Proposal.html)
-11. The examples: [Rosenblatt's perceptron](https://news.cornell.edu/node/313946), [what the Times printed](https://en.wikipedia.org/wiki/Perceptron), [AlexNet](https://en.wikipedia.org/wiki/AlexNet)
-12. The next word: [GPT-3, section 3.9.1](https://arxiv.org/abs/2005.14165)
+10. Order and stack: [quicksort](https://en.wikipedia.org/wiki/Quicksort), [the call stack](https://en.wikipedia.org/wiki/Call_stack)
+11. The network: [LOGIN and LO](https://www.npr.org/2009/10/29/114280698/lo-and-behold-a-communication-revolution), [ARPANET](https://en.wikipedia.org/wiki/ARPANET), [the 1989 proposal](https://www.w3.org/History/1989/proposal.html), [“Vague but exciting”](https://info.cern.ch/Proposal.html)
+12. The algorithm: [microprocessors](https://en.wikipedia.org/wiki/Microprocessor), [computing on graphics chips](https://en.wikipedia.org/wiki/General-purpose_computing_on_graphics_processing_units)
+13. The examples: [Rosenblatt's perceptron](https://news.cornell.edu/node/313946), [what the Times printed](https://en.wikipedia.org/wiki/Perceptron), [AlexNet](https://en.wikipedia.org/wiki/AlexNet)
+14. The next word: [GPT-3, section 3.9.1](https://arxiv.org/abs/2005.14165)
 
 ## Using it
 
@@ -84,4 +88,5 @@ The exhibition was checked against [Nielsen's ten usability heuristics](https://
 - **Let them go back.** Any chapter can be restarted, skipped or picked from the list, and leaving keeps the place.
 - **One look for one meaning.** A frame of particles is a button. Red is what is in action now. Nothing else is red.
 - **Names, not memory.** Chapters show their names, and the keyboard shortcuts are written in the list of chapters.
+- **Black is black.** The colour of a chapter only shows in a few wisps and the glow stays close to the pieces. A veil over everything looks like the backlight of a cheap monitor.
 - **Ask in the middle.** The piece, the sentence and the button share one centre line, so the eye and the hand travel little.
