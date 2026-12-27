@@ -71,7 +71,7 @@ export default {
     );
     clear();
     line.textContent = '';
-    setPieces([dotted('num', S.n, 0, -20, 40, { q: 1 })]);
+    setPieces([dotted('num', S.n, 0, 0, 40, { q: 1 })]);
     await say(t`${S.n} what?`, true);
     S.what = await buttons(
       THINGS.map((x, i) => [x.button, i]),

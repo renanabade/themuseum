@@ -196,7 +196,7 @@
   max-height: var(--h);
   max-width: var(--l);
   margin-inline: auto;
-  filter: grayscale(1) contrast(1.08) brightness(0.78);
+  filter: grayscale(1) contrast(1.08) brightness(0.95);
   mask:
     linear-gradient(90deg, transparent, #000 7% 93%, transparent),
     linear-gradient(transparent, #000 7% 93%, transparent);
@@ -207,19 +207,23 @@
   justify-items: center;
 }
 .photo figcaption {
-  margin-top: 0.35rem;
+  padding-top: 0.8rem;
   width: max-content;
   max-width: var(--l);
   font-family: var(--code);
   font-size: clamp(0.8rem, 0.98vw, 0.98rem);
   line-height: 1.4;
-  color: var(--soft);
+  color: var(--light);
+}
+.photo figcaption small {
+  font-size: inherit;
+  color: #a09b90;
 }
 #show-stage .ahead {
   width: max-content;
   max-width: 88vw;
   text-align: center;
-  animation: arrive 2.1s both;
+  animation: arrive 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 .ahead .dots {
   justify-content: center;
@@ -241,17 +245,14 @@
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.16);
   }
-  35% {
-    opacity: 1;
-  }
-  82% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(2.4);
-  }
+}
+/* and goes past the visitor when the chapter begins */
+#show-stage .ahead.gone {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.5);
+  transition:
+    opacity 0.4s,
+    transform 0.45s ease-in;
 }
 
 /* Enigma wheel window */
@@ -285,8 +286,9 @@
 /* ---------- narration & controls ---------- */
 #show-text {
   position: absolute;
-  inset: var(--text) 0 auto;
-  padding: 0.4rem var(--side) 1.2rem;
+  inset: 0 0 auto;
+  transform: translateY(var(--text));
+  padding: 0 var(--side);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -294,12 +296,14 @@
   text-align: center;
 }
 #show-line {
-  max-width: 34em;
-  font-family: var(--sans);
-  font-size: clamp(1.2rem, 0.9rem + 0.9vw, 1.95rem);
-  font-weight: 360;
-  letter-spacing: -0.012em;
-  line-height: 1.35;
+  --measure: 58ch;
+  max-width: var(--measure);
+  /* the same hand as the captions, one step larger */
+  font-family: var(--code);
+  font-size: clamp(0.98rem, 0.86rem + 0.3vw, 1.3rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.55;
   color: var(--light);
   text-shadow:
     0 2px 18px rgb(0 0 0 / 0.92),
@@ -771,12 +775,13 @@
 }
 #show.side #show-text {
   inset: 2.75rem 0 2.75rem 63%;
+  transform: none;
   padding-inline: 0 max(var(--side), 2vw);
   justify-content: center;
   gap: 0.6rem;
 }
 #show.side #show-line {
-  font-size: 1.35rem;
+  font-size: 0.95rem;
 }
 #show.side #show-choices {
   gap: 0.6rem;
@@ -871,9 +876,6 @@
 @media (max-width: 35rem) and (max-height: 45rem) {
   #show-text {
     gap: 0.5rem;
-  }
-  #show-line {
-    font-size: 1.3rem;
   }
   #show-choices {
     gap: 0.5rem 0.7rem;

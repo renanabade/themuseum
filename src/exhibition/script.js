@@ -4,6 +4,7 @@ import { root, stage, line, choices, nextKey, request } from './elements.js';
 import { view, placeOf, move } from './particles.js';
 import { arrow } from './arrow.js';
 import { followFrames, frame } from './frames.js';
+import { compose, recompose } from './compose.js';
 import { note } from './sound.js';
 import { t } from '../i18n/index.js';
 import { V } from './choices.js';
@@ -264,7 +265,8 @@ export const light = (x, y, t, name, d = 70) => {
   b.className = 'light';
   b.textContent = t;
   b.setAttribute('aria-label', name);
-  b.style.setProperty('--d', d * view.scale + 'px');
+  b._size = () => b.style.setProperty('--d', d * view.scale + 'px');
+  b._size();
   return put(b, x, y);
 };
 // a label on stage. follow: id of the piece it goes with, offset by x,y
@@ -291,6 +293,7 @@ export const board = (x, y, lines, c = '') => {
 };
 view.onFrame = () => {
   followFrames();
+  compose();
   for (const e of stage.children) {
     if (!e._follows) continue;
     const p = placeOf(e._follows);
@@ -305,6 +308,8 @@ view.onFrame = () => {
   }
 };
 export const clear = () => {
+  view.quiet = null;
+  recompose(300);
   stage.innerHTML = '';
   choices.innerHTML = '';
 };
@@ -374,8 +379,12 @@ export const drawing = (markup) => {
 
 export const reposition = () => {
   for (const e of stage.children) {
+    e._size?.();
+    e._place?.();
     if (e._wide) e.style.width = e._wide * view.scale + 'px';
     e.style.left = e._x * view.scale + 'px';
     e.style.top = e._y * view.scale + 'px';
   }
+  recompose();
+  compose(true);
 };

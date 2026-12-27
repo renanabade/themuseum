@@ -79,7 +79,7 @@ export const image = (name) => {
         const i = new Image();
         i.onload = () => ok(i);
         i.onerror = () => ok(null);
-        i.src = `./loaded/${name}.webp`;
+        i.src = `./photos/${name}.webp`;
       }),
     );
   return loaded.get(name);

@@ -114,7 +114,8 @@ export default {
       const el = symbols[from - 4 + i];
       if (!el) return;
       el.textContent = r;
-      el.style.setProperty('--t', Math.max(13, 34 * view.scale) + 'px');
+      el._size = () => el.style.setProperty('--t', Math.max(13, 34 * view.scale) + 'px');
+      el._size();
       el.classList.add('on');
     });
     note(6, 0.09);

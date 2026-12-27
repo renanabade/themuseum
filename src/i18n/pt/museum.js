@@ -482,8 +482,8 @@ export default {
   'almost always the likeliest word': 'quase sempre a palavra mais provável',
   'takes risks and slips more': 'arrisca e erra mais',
   'Draw again': 'Sortear de novo',
-  'Big models such as Claude do the same kind of arithmetic with many layers, many attention heads and billions of numbers. They read pieces of words instead of whole ones, and need further training before they can hold a conversation. Attention is the heart of the Transformer, published in 2017.':
-    'Modelos grandes, como o Claude, fazem o mesmo tipo de conta com muitas camadas, muitas cabeças de atenção e bilhões de números. Eles leem pedaços de palavras em vez de palavras inteiras, e precisam de mais treino para conseguir conversar. A atenção é o coração do Transformer, publicado em 2017.',
+  'Big models do the same kind of arithmetic with many layers, many attention heads and billions of numbers. They read pieces of words instead of whole ones, and need further training before they can hold a conversation. Attention is the heart of the Transformer, published in 2017.':
+    'Modelos grandes fazem o mesmo tipo de conta com muitas camadas, muitas cabeças de atenção e bilhões de números. Eles leem pedaços de palavras em vez de palavras inteiras, e precisam de mais treino para conseguir conversar. A atenção é o coração do Transformer, publicado em 2017.',
   'The text is cut into <b>tokens</b>, and each one is swapped for a catalogue number. Letters never reach the model.':
     'O texto é cortado em <b>tokens</b>, e cada um é trocado por um número de catálogo. As letras nem chegam ao modelo.',
   'Each token becomes a list of <b>{0} numbers</b>. Training put in there what it learned about the word, plus where it sits in the sentence. Red is above zero, white is below.':

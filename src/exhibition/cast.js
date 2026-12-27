@@ -30,13 +30,19 @@ function mask({ d, b = [400, 250], k, points, weight }) {
   d(pencil);
   const px = pencil.getImageData(0, 0, width, height).data,
     lit = new Uint8Array(width * height);
-  let area = 0;
+  let area = 0,
+    first = -1,
+    last = 0;
   for (let i = 0; i < lit.length; i++)
     if (px[i * 4 + 3] > 120) {
+      if (first < 0) first = i;
+      last = i;
       lit[i] = px[i * 4 + 1] < 150 ? 2 : 1;
       area++;
     }
-  const m = { lit, width, height, area };
+  // the rows really drawn on, from the middle of the drawing
+  const rows = [Math.floor(first / width) - height / 2, Math.floor(last / width) + 1 - height / 2],
+    m = { lit, width, height, area, rows: area ? rows : [0, 0] };
   if (k) {
     if (kept.size > 240) kept.clear();
     kept.set(k, m);
@@ -130,8 +136,10 @@ export function createCast(N, calm = false) {
         } else if (p.mine.length == 0) p.born = now;
         Object.assign(p, state);
         p.k = k;
+        p.rows = m.rows;
+        p.half = m.width / 2;
         p.links = links;
-        p.most = most ?? Infinity;
+        p.most = most < 1 ? most * N : (most ?? Infinity); // below 1 it is a share of all the light
         p.grain = grain;
         fresh.push([p, m]);
       }
@@ -194,6 +202,26 @@ export function createCast(N, calm = false) {
       free.push(...loose);
       loose = [];
       cast.changed = true;
+    },
+    // top and bottom of what is on stage; whatever is still on its way doesn't count yet
+    extent() {
+      let top = Infinity,
+        bottom = -Infinity;
+      const flying = new Set(tweens.filter((g) => g.pts || 'y' in g.props || 's' in g.props).map((g) => g.p));
+      for (const p of pieces.values()) {
+        if (!p.mine.length || p.a < 0.05 || flying.has(p)) continue;
+        // a cloud of points has no rows until its points are given out
+        if (!p.rows) {
+          const ys = p.mine.map((i) => -A[i * 4 + 1]);
+          p.rows = [ys.reduce((a, b) => Math.min(a, b)), ys.reduce((a, b) => Math.max(a, b))];
+        }
+        const turned = Math.abs(Math.sin(p.r)) * p.half,
+          upright = Math.abs(Math.cos(p.r)),
+          [a, b] = p.spin ? [-Math.max(p.half, p.rows[1]), Math.max(p.half, p.rows[1])] : p.rows;
+        top = Math.min(top, p.y + (a * (p.spin ? 1 : upright) - (p.spin ? 0 : turned)) * p.s);
+        bottom = Math.max(bottom, p.y + (b * (p.spin ? 1 : upright) + (p.spin ? 0 : turned)) * p.s);
+      }
+      return [top, bottom];
     },
     link() {
       const all = [...pieces.values()].flatMap((p) => p.pairs ?? []);

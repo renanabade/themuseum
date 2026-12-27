@@ -91,11 +91,11 @@ export default {
       ['2010', t`Parallel GPUs`, t`learning from millions of examples`],
     ];
     const yOf = (i) => (i - 1) * (tall ? 150 : 132);
-    setPieces(ERAS.map((_, i) => box('e' + i, 0, yOf(i), tall ? 470 : 620, 96, 3, { a: 0.35 })));
+    setPieces(ERAS.map((_, i) => box('e' + i, 0, yOf(i), tall ? 750 : 620, 96, 3, { a: 0.35 })));
     const rows = ERAS.map(([yr, hw, alg], i) => [
-      label(tall ? -165 : -235, yOf(i), yr, 34, { min: 16 }),
-      tag(tall ? 45 : 35, yOf(i) - 16, hw, ''),
-      tag(tall ? 45 : 35, yOf(i) + 18, alg, 'small'),
+      label(tall ? -290 : -235, yOf(i), yr, 34, { min: 16 }),
+      tag(tall ? 80 : 35, yOf(i) - 16, hw, ''),
+      tag(tall ? 80 : 35, yOf(i) + 18, alg, 'small'),
     ]);
 
     for (let i = 0; i < ERAS.length; i++) {

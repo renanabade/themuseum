@@ -53,6 +53,15 @@ export default {
     );
     await buttons([[t`Weave`, 1]], 0, t`Tap to punch or patch a hole`);
     clear();
+    // small cards need less light: what they let go weaves the cloth
+    const lighter = (p) => ({ ...p, k: p.k + 'small' });
+    setPieces(
+      [
+        ...holes.map((_, j) => box('card' + j, 0, Y(j), COLS * gapX + 14, gapY - 10, 3, { a: 0.8 })),
+        ...holes.flatMap((row, j) => row.map((_, i) => spot(i, j))),
+      ].map(lighter),
+      { frac: 0.36 },
+    );
     // the chain moves up and shrinks; the cloth grows below it, one row per card
     for (let j = 0; j < ROWS; j++) {
       move('card' + j, { s: SMALL, y: -190 + (Y(j) + 6) * SMALL }, 700);
@@ -64,7 +73,7 @@ export default {
     for (let v = 0; v < 10; v++) {
       const j = v % ROWS;
       move('card' + j, { q: 1 }, 100);
-      addPieces([cloth('row' + v, holes[j], -78 + v * 29 + (v >= ROWS ? 18 : 0), { q: 1 })]);
+      addPieces([cloth('row' + v, holes[j], -78 + v * 29 + (v >= ROWS ? 18 : 0), { q: 1, most: 0.055 })]);
       move('row' + v, { q: 0 }, 800, { delay: 300 });
       note(v, 0.05);
       await sleep(v < 3 ? 700 : 260);

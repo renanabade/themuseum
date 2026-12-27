@@ -160,7 +160,10 @@ async function travel(c) {
   put(d, (view.W / 2 - view.cx) / view.scale, (view.H / 2 - view.cy) / view.scale); // the vanishing point
   travelSound(2300);
   flyThrough(2300);
-  await sleep(2100);
+  // it arrives in one second and then stays, long enough to read the name and the date
+  await sleep(3900);
+  d.classList.add('gone');
+  await sleep(450);
   clear();
 }
 // plays the scenes in order, from the i-th on

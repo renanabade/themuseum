@@ -88,6 +88,7 @@ export function create(canvas, view, root) {
     uTravel: { value: 0 },
     uGust: { value: 0 },
     uView: { value: new THREE.Vector2(1, 1) },
+    uStretch: { value: new THREE.Vector2(1, 1) }, // for one step, when the screen changes size
     uMouse: { value: new THREE.Vector3(0, 0, 130) },
     uRipple: { value: new THREE.Vector4(0, 0, 0, 0) },
     tTarget: { value: target },
@@ -119,6 +120,8 @@ export function create(canvas, view, root) {
       tPos: { value: null },
       tVel: { value: null },
       uDpr: { value: 1 },
+      uQuiet: { value: new THREE.Vector4() },
+      uHush: { value: 0 },
       uDust: { value: phone ? 0.055 : 0.048 },
     },
     blending: THREE.CustomBlending,
@@ -227,6 +230,7 @@ export function create(canvas, view, root) {
   function advance(dt) {
     const t = (U.uT.value += dt);
     U.uDt.value = dt;
+    U.uY0.value = view.H / 2 - view.cy; // compose.js slides the stage
     cast.advance(dt, dt * view.pace);
     cast.write(view.scale);
     pieces.needsUpdate = true;
@@ -263,6 +267,7 @@ export function create(canvas, view, root) {
       }
     }
     gpu.compute();
+    U.uStretch.value.set(1, 1);
     U.uGust.value = 0;
   }
   function draw(dt) {
@@ -283,6 +288,18 @@ export function create(canvas, view, root) {
       const v = backdrop.material.uniforms[u].value;
       v.set(v.x + (c[0] - v.x) * m, v.y + (c[1] - v.y) * m, v.z + (c[2] - v.z) * m);
     }
+    const { quiet } = view,
+      hush = mat.uniforms.uHush;
+    if (quiet) {
+      const [l, t, r, b] = quiet;
+      mat.uniforms.uQuiet.value.set(
+        (l + r) / 2 + view.cx - view.W / 2,
+        view.H / 2 - view.cy - (t + b) / 2,
+        (r - l) / 2,
+        (b - t) / 2,
+      );
+    }
+    hush.value += ((quiet ? 0.92 : 0) - hush.value) * (1 - Math.exp(-dt * 2));
     mat.uniforms.tPos.value = gpu.getCurrentRenderTarget(vPos).texture;
     mat.uniforms.tVel.value = gpu.getCurrentRenderTarget(vVel).texture;
     develop.uniforms.uTravel.value = U.uTravel.value / 2100;
@@ -336,7 +353,9 @@ export function create(canvas, view, root) {
     U.uX0.value = view.cx - W / 2;
     U.uY0.value = H / 2 - view.cy;
     U.uScale.value = scale;
-    U.uView.value.set(W, H);
+    const old = U.uView.value;
+    if (old.x > 1) U.uStretch.value.multiply(new THREE.Vector2(W / old.x, H / old.y));
+    old.set(W, H);
     mat.uniforms.uDpr.value = dpr;
   }
   canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());

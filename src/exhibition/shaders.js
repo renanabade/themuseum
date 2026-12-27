@@ -3,7 +3,7 @@ import { MAX } from './cast.js';
 // Units: 1 = one CSS pixel on the plane z = 0, y pointing up.
 const common = /* glsl */ `
 uniform float uHand, uT, uDt, uScale, uX0, uY0, uD, uTravel, uGust;
-uniform vec2 uView;
+uniform vec2 uView, uStretch;
 uniform vec3 uMouse;   // x, y, radius of the ring
 uniform vec4 uRipple;  // x, y, radius of the wave, strength
 uniform sampler2D tTarget, tSeed, tPieces;
@@ -79,6 +79,8 @@ void main() {
   vec3 p = P.xyz + V.xyz * uDt;
   float held = step(0.5, A.w);
   if (held < 0.5) {
+    // the screen changed size: the dust spreads over the new one
+    p.xy *= uStretch;
     // whoever passes the camera is born again far away, somewhere else
     if (p.z > zNear()) {
       p.z = ZF;
@@ -94,7 +96,8 @@ export const vertex =
   common +
   /* glsl */ `
 uniform sampler2D tPos, tVel;
-uniform float uDpr, uDust;
+uniform float uDpr, uDust, uHush;
+uniform vec4 uQuiet; // centre and half size of the box kept clear of loose dust
 attribute vec2 ref;
 varying vec3 vColor;
 varying float vSide, vStretch, vAlpha;
@@ -119,6 +122,9 @@ void main() {
   vStretch = min(speed * 0.022, 70.0) * smoothstep(20.0, 160.0, speed);
   vSide = side;
   float visible = max(pres, step(S.w, uDust));
+  vec2 beyond = abs(p.xy * k - uQuiet.xy) - uQuiet.zw;
+  float quiet = 1.0 - smoothstep(0.0, 36.0, max(beyond.x, beyond.y));
+  visible *= mix(1.0 - quiet * uHush, 1.0, pres);
   gl_PointSize = visible < 0.02 ? 0.0 : (side + vStretch) * uDpr;
   float twinkle = 0.76 + 0.24 * sin(uT * (0.7 + S.x * 2.2) + S.z * 40.0);
   vec3 dusty = mix(vec3(0.45, 0.48, 0.58), vec3(0.8, 0.62, 0.38), step(0.82, S.x));

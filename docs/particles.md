@@ -13,9 +13,9 @@ Every picture in the exhibition is made of the same 12,500 to 43,000 points of l
 
 Without WebGL, or with the system set to less motion, `engine-canvas.js` draws the same pieces in 2D.
 
-## What we learned from Google Antigravity
+## Where the ring of particles comes from
 
-The ring of particles from its launch is no longer on the home page (checked on 25 December 2026). These notes come from what other people read in an old copy of the site, not from Google: [WL2SAA/Antigravity-webapp](https://github.com/WL2SAA/Antigravity-webapp) and [wisemonkey1990/antigravity-particles](https://github.com/wisemonkey1990/antigravity-particles).
+The idea came from public notes about a ring of particles on a product page that is no longer online.
 
 - The state lives in a texture and a shader updates it every frame.
 - Points are spread by Poisson disc, so the spacing is even.

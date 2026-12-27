@@ -1,7 +1,8 @@
 import { calm, escapeHtml } from '../../ui/dom.js';
 import { line } from '../elements.js';
-import { setPieces, gust } from '../particles.js';
+import { setPieces, removePieces, gust } from '../particles.js';
 import { dotted } from '../pieces.js';
+import { recompose } from '../compose.js';
 import { frame } from '../frames.js';
 import { note } from '../sound.js';
 import { buttons, say, sleep, breath, clear } from '../script.js';
@@ -37,12 +38,16 @@ export default {
       t`${word()}, spelled out by pointers and sent over a network in packets`,
     ];
     if (S.sentence) lines.push(`“${S.sentence}”`);
+    // the label says the number again, and needs the height
+    removePieces('num');
+    recompose();
     line.classList.remove('leaving');
     line.innerHTML = `<ul id="show-label">${lines
       .map((x, i) => `<li style="animation-delay:${i * 420}ms">${escapeHtml(x)}</li>`)
       .join('')}</ul>`;
     frame(line.firstChild, { most: 900 });
     await sleep((calm ? 0 : lines.length * 420) + 4600);
+    recompose(300);
     await say(
       t`Six of these machines are running in the rooms outside. Step in and put your hands on them.`,
       true,

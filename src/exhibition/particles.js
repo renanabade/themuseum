@@ -3,8 +3,23 @@ import { $, calm } from '../ui/dom.js';
 import { root, stage } from './elements.js';
 
 // Scenes draw on an 800×500 stage with 0,0 in the middle; `scale` turns that into pixels.
+// `top` and `bottom` are the pixels between the top bar and the text.
+// `quiet` is a box [left, top, right, bottom], in pixels from the centre of the stage, where the loose dust dims.
 // `pace` multiplies the speed of the scene (0 = paused); `onFrame` runs on every frame.
-export const view = { W: 0, H: 0, cx: 0, cy: 0, scale: 1, side: false, pace: 1, onFrame: null };
+export const view = {
+  W: 0,
+  H: 0,
+  cx: 0,
+  cy: 0,
+  top: 0,
+  bottom: 0,
+  text: 0,
+  quiet: null,
+  scale: 1,
+  side: false,
+  pace: 1,
+  onFrame: null,
+};
 let engine = null;
 
 export async function prepare() {
@@ -24,37 +39,21 @@ export async function prepare() {
   }
   if (!engine) engine = (await import('./engine-canvas.js')).create(canvas, view, root);
 }
-// The piece stands in the middle and the text right under it, so the eye never has to jump.
-// Only a phone lying down, which has no height for that, puts them side by side.
+// Sizes only: compose.js decides how high the scene and the words stand. A phone lying down
+// has no height for one under the other, so there they go side by side.
 export function measure() {
   const W = (view.W = root.clientWidth),
     H = (view.H = root.clientHeight),
-    side = (view.side = H < 480 && W / H > 1.3),
-    top = side ? 34 : 60,
-    foot = side ? 44 : 76;
-  let text; // where the text starts
+    side = (view.side = H < 480 && W / H > 1.3);
   root.classList.toggle('side', side);
-  view.cx = W / 2;
-  if (side) {
-    const free = H - top - foot;
-    view.scale = Math.min((W * 0.58) / 800, free / 500);
-    view.cx = W * 0.32;
-    view.cy = top + free / 2;
-    text = top;
-  } else if (W < 560) {
-    const short = H < 720;
-    view.scale = Math.min((W * 0.95) / 800, (H * (short ? 0.44 : 0.5)) / 500);
-    view.cy = H * (short ? 0.33 : 0.37);
-    text = H * (short ? 0.57 : 0.64);
-  } else {
-    const words = Math.min(265, Math.max(185, H * 0.27)),
-      free = H - top - foot;
-    view.scale = Math.min((W * 0.94) / 800, (free - words) / 500);
-    view.cy = top + (free - words) / 2;
-    // generous breathing room between the stage artwork/photo and the narration below
-    text = view.cy + 250 * view.scale + 26;
-  }
-  root.style.setProperty('--text', text + 'px');
+  view.cx = side ? W * 0.32 : W / 2;
+  view.top = side ? 34 : 54;
+  view.bottom = side ? H - 44 : root.querySelector('#show-foot').offsetTop - 8;
+  const free = view.bottom - view.top;
+  if (side) view.scale = Math.min((W * 0.58) / 800, free / 500);
+  else if (W < 560) view.scale = Math.min((W * 0.95) / 800, (H * (H < 720 ? 0.44 : 0.5)) / 500);
+  else view.scale = Math.min((W * 0.94) / 800, (free - Math.max(185, H * 0.23)) / 500);
+  if (side || !view.cy) view.cy = view.top + free * (side ? 0.5 : 0.4);
   stage.style.left = view.cx + 'px';
   stage.style.top = view.cy + 'px';
   engine?.measure();
@@ -74,6 +73,8 @@ export const removePieces = (...ids) => {
 };
 export const move = (id, to, ms, op) => [id].flat().forEach((i) => engine.cast.move(i, to, ms, op));
 export const placeOf = (id) => engine?.cast.pieces.get(id);
+// how high and how low the pieces on stage reach
+export const extent = () => engine?.cast.extent() ?? [Infinity, -Infinity];
 // one single drawing over the whole stage; null lets everything go
 export const shape = (d, frac) => setPieces(d ? [{ id: '_', d }] : [], { frac });
 // a push in a spiral; negative pulls to the centre
