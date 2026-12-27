@@ -1,4 +1,5 @@
 // Opens, closes and conducts the exhibition.
+import { walk, onKeys, focusPiece } from './keyboard.js';
 import { lang, num, t, setLanguage } from '../i18n/index.js';
 import { $, calm } from '../ui/dom.js';
 import { dotsOf, dotText } from '../ui/dots.js';
@@ -88,11 +89,19 @@ try {
 
 // says what just changed, close to the controls. With stay it waits for the next one
 let fading = 0;
-function tellStatus(txt, stay = false) {
+function tellStatus(txt, stay = false, ms = 2600) {
   clearTimeout(fading);
   status.textContent = txt;
   status.classList.toggle('on', !!txt);
-  if (txt && !stay) fading = setTimeout(() => status.classList.remove('on'), 2600);
+  if (txt && !stay) fading = setTimeout(() => status.classList.remove('on'), ms);
+}
+
+// whoever moves by keyboard learns the keys once, when it matters
+let knowsKeys = false;
+function tellKeys() {
+  if (knowsKeys) return;
+  knowsKeys = true;
+  tellStatus(t`Enter: next · Arrows: choose a piece · Space: pause`, false, 9000);
 }
 
 chapters.innerHTML = scenes
@@ -110,7 +119,9 @@ index.innerHTML = `<header><h2>${t`Chapters`}</h2><button type="button" data-clo
   .join('')}</ol>
 <dl>${[
   ['Space', t`pause`],
-  ['→', t`next line`],
+  ['Enter →', t`next line`],
+  ['↑ ↓ ← →', t`choose a piece`],
+  ['1–9', t`answer`],
   ['←', t`back`],
   ['M', t`sound`],
   ['Esc', t`leave`],
@@ -308,6 +319,8 @@ async function entrance() {
       tag(-200, 172, t`you touch the pieces`, 'small');
       tag(200, 172, t`they move by themselves`, 'small');
       hint.textContent = t`You can pause, speed up or change your mind at any point.`;
+      if (onKeys()) tellKeys();
+      focusPiece();
       hint.hidden = false;
     });
     if (me != turn) return;
@@ -432,13 +445,17 @@ roomLink.addEventListener('click', (e) => {
 addEventListener('keydown', (e) => {
   if (!isOpen() || index.open || e.ctrlKey || e.metaKey || e.altKey) return;
   const focused = e.target.closest('button,a');
+  // a key held down must not press what comes next
+  if (e.repeat && (e.key == 'Enter' || e.key == ' ')) return e.preventDefault();
   if (e.key == 'Escape') close('#hall');
+  else if (walk(e.key)) isPaused() && togglePause(false);
   else if (!root.classList.contains('tour')) return;
   else if (e.key == ' ' && !focused) togglePause();
-  else if (e.key == 'ArrowRight') skip() && showPause();
+  else if (e.key == 'ArrowRight' || (e.key == 'Enter' && !focused)) skip() && showPause();
   else if (e.key == 'ArrowLeft') back();
   else if (e.key.toLowerCase() == 'm') turnSound(!soundOn());
   else return;
+  if (root.classList.contains('tour')) tellKeys();
   e.preventDefault();
 });
 document.querySelectorAll('[data-show]').forEach((b) =>

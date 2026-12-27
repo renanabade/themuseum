@@ -104,6 +104,11 @@
   transform: translate(-50%, -50%) scale(1.1);
   color: #fff;
 }
+/* over glowing pieces a thin line gets lost */
+#show-stage .light:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
 #show-stage .light.pick {
   font-family: var(--sans);
   font-size: clamp(1.15rem, 1.8vw, 1.65rem);

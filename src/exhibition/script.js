@@ -5,6 +5,7 @@ import { view, placeOf, move } from './particles.js';
 import { arrow } from './arrow.js';
 import { followFrames, frame } from './frames.js';
 import { compose, recompose } from './compose.js';
+import { focusPiece, releaseFocus } from './keyboard.js';
 import { note } from './sound.js';
 import { t } from '../i18n/index.js';
 import { V } from './choices.js';
@@ -244,10 +245,15 @@ export async function ask(txt, f, next, options) {
   root.classList.add('acting');
   guide(next, options);
   try {
-    return await until(f);
+    const answer = until(f);
+    focusPiece();
+    return await answer;
   } finally {
     wasRead = true;
-    if (me == turn) endRequest();
+    if (me == turn) {
+      endRequest();
+      releaseFocus();
+    }
   }
 }
 export const put = (el, x, y) => {

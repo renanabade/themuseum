@@ -10,6 +10,10 @@ export default {
   Close: 'Fechar',
   pause: 'pausa',
   'next line': 'próxima fala',
+  'choose a piece': 'escolher a peça',
+  answer: 'responder',
+  'Enter: next · Arrows: choose a piece · Space: pause':
+    'Enter: próxima · Setas: escolher a peça · Espaço: pausa',
   back: 'volta',
   sound: 'som',
   leave: 'sai',

@@ -87,6 +87,6 @@ The exhibition was checked against [Nielsen's ten usability heuristics](https://
 - **Show where people are.** The bar names the chapter, and a row of lights shows how far along it is. The site never says how many chapters there are or how long they take: a number up front makes the visit sound like homework. Pausing, changing the mode or a sound the browser blocks all leave a message.
 - **Let them go back.** Any chapter can be restarted, skipped or picked from the list, and leaving keeps the place.
 - **One look for one meaning.** A frame of particles is a button. Red is what is in action now. Nothing else is red.
-- **Names, not memory.** Chapters show their names, and the keyboard shortcuts are written in the list of chapters.
+- **Names, not memory.** Chapters show their names, and the keyboard shortcuts are written in the list of chapters. Whoever uses the keyboard also sees them once, at the start (`keyboard.js`).
 - **Black is black.** The colour of a chapter only shows in a few wisps and the glow stays close to the pieces. A veil over everything looks like the backlight of a cheap monitor.
 - **Ask in the middle.** The piece, the sentence and the button share one centre line, so the eye and the hand travel little.
